@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu Santo do Ano · Meu Santo Protetor</title>
+<meta name="description" content="Qual santo vai caminhar com você em 2027? Faça o sorteio, de graça, e receba um santo para rezar com ele o ano inteiro.">
+<meta property="og:title" content="Qual santo vai caminhar com você em 2027?">
+<meta property="og:description" content="Faça o sorteio, de graça, em 1 minuto.">
+<meta name="theme-color" content="#0B1636">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script src="config.js"></script>
+<script src="comum.js"></script>
+<script src="santos.js"></script>
+<script src="simbolos.js"></script>
+</head>
+<body>
+<header class="topo">Meu Santo Protetor</header>
+<main>
+
+<!-- ============ INÍCIO ============ -->
+<section id="inicio">
+  <div class="cena" id="cena"></div>
+  <div class="miolo abertura">
+    <h1 tabindex="-1">Qual santo vai caminhar com você em 2027?</h1>
+    <p class="chamada">Responda cinco perguntas, tire um papel do cestinho e receba um santo para rezar com ele o ano inteiro.</p>
+    <div id="acao-inicio"><button class="btn" id="comecar">Fazer o meu sorteio</button></div>
+    <p class="nota">Grátis · leva 1 minuto</p>
+  </div>
+  <div class="faixa azul">
+    <div class="miolo">
+      <h2>De onde vem este costume</h2>
+      <p>No seu Diário (n. 360), Santa Faustina conta que, no primeiro dia do ano, as irmãs do convento sorteavam um santo padroeiro para o ano inteiro. As irmãs da congregação dela fazem isso até hoje.</p>
+      <p>Não é adivinhação nem sorte. É um jeito simples de começar o ano com Deus e com a companhia de um amigo no céu.</p>
+    </div>
+  </div>
+  <div class="faixa">
+    <div class="miolo">
+      <h2>Como funciona</h2>
+      <ol class="passos">
+        <li><b>Responda cinco perguntas.</b> O que você quer entregar a Deus neste ano, e por quem vai rezar.</li>
+        <li><b>Tire um papel do cestinho.</b> As respostas separam seis santos. O papel que você tirar mostra o seu.</li>
+        <li><b>Reze a primeira oração.</b> Ela sai com o seu nome e o de quem você ama. Se quiser, continue rezando com o seu santo todos os dias.</li>
+      </ol>
+      <p class="aviso">Já conhece o santo do dia em que você nasceu? Esse é um. O que caminha com você em 2027 é outro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz" hidden>
+  <div class="miolo quiz">
+    <div class="barra" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="5" id="barra"><i id="progresso"></i></div>
+    <div id="etapa"></div>
+  </div>
+</section>
+
+<!-- ============ SORTEIO ============ -->
+<section id="sorteio" hidden>
+  <div class="noite">
+    <div class="miolo">
+      <h2 tabindex="-1" id="so-titulo"></h2>
+      <p id="so-texto"></p>
+      <blockquote>Vinde, Espírito Santo, enchei os corações dos vossos fiéis e acendei neles o fogo do vosso amor.</blockquote>
+      <div class="cesto" id="cesto"></div>
+      <p class="toque" id="so-toque">Toque em um dos papéis</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVELAÇÃO E OFERTA ============ -->
+<section id="revelacao" hidden>
+  <div class="noite">
+    <div class="miolo">
+      <p class="rotulo" id="re-rotulo"></p>
+      <div class="bilhete" id="bilhete"></div>
+    </div>
+  </div>
+
+  <div class="faixa">
+    <div class="miolo">
+      <h2 id="or-titulo"></h2>
+      <p class="oracao" id="or-texto"></p>
+      <p class="aviso" id="or-saude" hidden>A oração caminha junto com o cuidado médico. Se for o caso, procure também um profissional de saúde.</p>
+      <a class="btn verde" id="convite" target="_blank" rel="noopener">Convidar alguém pelo WhatsApp</a>
+      <p class="nota">Quem você convidar faz o próprio sorteio, também de graça.</p>
+    </div>
+  </div>
+
+  <div class="faixa azul">
+    <div class="miolo">
+      <h2 id="of-titulo"></h2>
+      <p>Esta foi a primeira oração. A assinatura <b>Meu Santo do Ano</b> traz mais duas por dia, com o seu nome e o de quem você ama.</p>
+      <button class="btn" data-ir="plano">Ver como assinar</button>
+    </div>
+  </div>
+
+  <div class="faixa">
+    <div class="miolo">
+      <h2>De manhã, a oração chega pronta</h2>
+      <p>No horário que você escolheu, com um traço da vida do santo, uma oração curta e um gesto para o dia.</p>
+      <article class="mensagem">
+        <header><span id="ma-hora"></span><span>Oração da manhã</span></header>
+        <p class="destaque" id="ma-frase"></p>
+        <p id="ma-oracao"></p>
+        <p class="gesto"><b>O gesto de hoje</b><span id="ma-gesto"></span></p>
+      </article>
+      <p class="nota">Exemplo, com as suas respostas.</p>
+    </div>
+  </div>
+
+  <div class="faixa clara">
+    <div class="miolo">
+      <h2>Quando precisar, você pede a oração do dia</h2>
+      <p>Escreva com as suas palavras o que está carregando. A oração é feita na hora, para aquele momento. Toque para ver:</p>
+      <div class="situacoes" id="situacoes"></div>
+      <p class="oracao" id="si-oracao" aria-live="polite"></p>
+      <p class="nota">Exemplos. Na assinatura, você escreve a sua, uma por dia.</p>
+    </div>
+  </div>
+
+  <div class="faixa">
+    <div class="miolo">
+      <h2 id="an-titulo"></h2>
+      <p>O santo é o mesmo. A oração acompanha o tempo da Igreja, para que nenhum mês seja igual ao outro.</p>
+      <ol class="fases" id="fases"></ol>
+    </div>
+  </div>
+
+  <div class="noite" id="plano">
+    <div class="miolo">
+      <h2 id="pl-titulo"></h2>
+      <div class="cartao" id="bloco-plano">
+        <ul class="itens" id="pl-itens"></ul>
+        <fieldset id="planos"><legend>Escolha o plano</legend></fieldset>
+        <button class="btn" id="assinar"></button>
+        <p class="erro" id="erro-compra" role="alert"></p>
+        <p class="nota" id="pl-regra"></p>
+      </div>
+      <p class="garantia"><b>Garantia de 7 dias.</b> Reze uma semana. Se não for para você, peça o reembolso pela Kiwify e devolvemos o valor.</p>
+    </div>
+  </div>
+
+  <div class="faixa">
+    <div class="miolo faq">
+      <h2>Perguntas frequentes</h2>
+      <details><summary>Como eu recebo as orações?</summary><p>Você ganha uma página só sua, que abre no celular. A oração da manhã chega por e-mail e, se você permitir, por notificação no horário que escolheu. Não precisa instalar nada.</p></details>
+      <details><summary>Como faço para cancelar?</summary><p>Quando quiser, pelo link da Kiwify que chega no e-mail da compra ou escrevendo para nós. Ao cancelar, a próxima cobrança não acontece, e você continua com acesso até o fim do período já pago.</p></details>
+      <details><summary>O sorteio é coisa da Igreja?</summary><p>É um costume de devoção, não uma obrigação nem um sacramento. Santa Faustina o registrou no Diário, n. 360. O santo não prevê o futuro nem traz sorte: é um companheiro de oração, que intercede por nós. Quem concede as graças é Deus.</p></details>
+      <details><summary>Quem escreve as orações?</summary><p>A equipe do Meu Santo Protetor, com a ajuda de inteligência artificial e dentro de regras fixas, para seguir a fé católica. As orações não são escritas por um padre e não substituem a missa, os sacramentos nem a direção espiritual.</p></details>
+      <details><summary>Posso trocar de santo?</summary><p>Pela tradição, a gente acolhe o santo que saiu e descobre, ao longo do ano, por que a companhia dele faz bem. Mas, se for importante para você, é só nos escrever que trocamos.</p></details>
+      <details><summary>E se eu estiver em um momento muito difícil?</summary><p>Reze, e procure ajuda também. O CVV atende de graça, a qualquer hora, pelo telefone 188. Em caso de violência, ligue 180. Conversar com um padre e com um profissional de saúde faz bem.</p></details>
+      <details><summary>Vocês são da Igreja?</summary><p>Somos uma equipe que prepara material devocional católico. Não somos uma paróquia, e nada aqui substitui a sua comunidade.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Meu Santo Protetor · material devocional católico. Não somos uma paróquia.</p>
+  <p><a href="privacidade.html">Privacidade</a> · <a id="contato" href="#"></a></p>
+  <p><button class="link" id="refazer" hidden>Fazer o sorteio para outra pessoa</button></p>
+</footer>
+
+<script>
+{
+  const { C, ls, esc, lista, data, reais } = ANO, $ = id => document.getElementById(id);
+  const TELAS = ["inicio", "quiz", "sorteio", "revelacao"], CHAVE = "ano_quiz_v1";
+  const curto = s => s.curto || s.nome, minus = t => t.charAt(0).toLowerCase() + t.slice(1);
+  const acha = (v, id) => v.find(x => x.id === id);
+
+  // ---------- respostas (ficam só no aparelho, para a pessoa poder voltar) ----------
+  const VAZIO = { intencao: "", ano: "", nome: "", nomes: [], hora: "", etapa: 0, santo: "" };
+  let Q = { ...VAZIO };
+  try { Q = { ...VAZIO, ...JSON.parse(ls(CHAVE) || "{}") }; } catch (e) {}
+  if (!Array.isArray(Q.nomes)) Q.nomes = [];
+  if (Q.santo && !(acha(SANTOS, Q.santo) && acha(INTENCOES, Q.intencao) && acha(ANOS, Q.ano) && acha(HORAS, Q.hora) && Q.nome)) Q = { ...VAZIO };
+  const guarda = () => ls(CHAVE, JSON.stringify(Q));
+
+  // ---------- telas, com o botão "voltar" do celular funcionando ----------
+  function mostra(tela, foco) {
+    TELAS.forEach(t => { $(t).hidden = t !== tela; });
+    window.scrollTo(0, 0);
+    const h = foco && $(foco); if (h) h.focus({ preventScroll: true });
+  }
+  function ir(tela, etapa, semHistorico, troca) {
+    if (tela === "revelacao" && !Q.santo) tela = "inicio";
+    if (tela === "sorteio" && Q.santo) tela = "revelacao";
+    if (!semHistorico) { try { history[troca ? "replaceState" : "pushState"]({ tela, etapa: etapa || 0 }, ""); } catch (e) {} }
+    if (tela === "quiz") { Q.etapa = etapa || 0; guarda(); desenhaEtapa(); mostra("quiz"); const h = document.querySelector("#etapa h2"); if (h) h.focus({ preventScroll: true }); }
+    else if (tela === "sorteio") { desenhaSorteio(); mostra("sorteio", "so-titulo"); }
+    else if (tela === "revelacao") { desenhaRevelacao(); mostra("revelacao"); }
+    else { desenhaInicio(); mostra("inicio"); }
+  }
+  addEventListener("popstate", e => { const s = e.state || { tela: "inicio" }; ir(s.tela, s.etapa, true); });
+
+  // ---------- início ----------
+  function desenhaInicio() {
+    const s = Q.santo && acha(SANTOS, Q.santo);
+    $("acao-inicio").innerHTML = '<button class="btn" id="comecar">' + (s ? "Voltar para " + esc(curto(s)) : Q.etapa ? "Continuar o meu sorteio" : "Fazer o meu sorteio") + "</button>";
+    $("comecar").onclick = () => { if (s) return ir("revelacao"); ANO.track("QuizInicio"); ir("quiz", Q.etapa); };
+    $("refazer").hidden = !s;
+  }
+  $("refazer").onclick = () => { Q = { ...VAZIO }; guarda(); ir("inicio"); };
+
+  // ---------- quiz ----------
+  const opcoes = (v, atual, extra) => '<div class="opcoes">' + v.map(o => '<button type="button" class="opcao" data-v="' + o.id + '" aria-pressed="' + (o.id === atual) + '">' + (o.sim ? SIMB.s(o.sim, 30) : "") + "<span>" + esc(o.nome) + "</span>" + (extra ? "<small>" + esc(o[extra]) + "</small>" : "") + "</button>").join("") + "</div>";
+  const ETAPAS = [
+    { t: "O que você mais quer entregar a Deus em 2027?", a: "Escolha uma. É ela que separa os santos do seu sorteio.", campo: "intencao", h: () => opcoes(INTENCOES, Q.intencao) },
+    { t: "Como foi o seu 2026?", a: "Entra na sua primeira oração.", campo: "ano", h: () => opcoes(ANOS, Q.ano) },
+    { t: "Qual é o seu primeiro nome?", a: "Para a oração sair no seu nome.", h: () => '<label class="campo" for="f-nome">Primeiro nome</label><input type="text" id="f-nome" maxlength="40" autocomplete="given-name" enterkeyhint="next" value="' + esc(Q.nome) + '">',
+      ok: () => { Q.nome = ANO.nome($("f-nome").value); return Q.nome.length > 1 ? "" : "Escreva o seu nome para continuar."; } },
+    { t: "Por quem você quer rezar neste ano?", a: "Só os primeiros nomes. Pode deixar em branco e acrescentar depois.", h: () => '<div id="nomes"></div><button type="button" class="link" id="mais">+ Acrescentar um nome</button>',
+      depois: () => {
+        const linha = (v, i) => '<label class="campo" for="n' + i + '">' + (i + 1) + "ª pessoa</label>" + '<input type="text" id="n' + i + '" maxlength="40" autocomplete="off" value="' + esc(v) + '">';
+        const v = Q.nomes.concat(["", "", ""]).slice(0, Math.max(3, Q.nomes.length));
+        $("nomes").innerHTML = v.map(linha).join("");
+        $("mais").onclick = () => { const n = $("nomes").querySelectorAll("input").length; $("nomes").insertAdjacentHTML("beforeend", linha("", n)); $("n" + n).focus(); if (n >= 7) $("mais").hidden = true; };
+      },
+      ok: () => { Q.nomes = [...$("nomes").querySelectorAll("input")].map(i => ANO.nome(i.value)).filter(Boolean); return ""; } },
+    { t: "Em que hora do dia dá para parar três minutos?", a: "É a hora em que a oração chegaria para você.", campo: "hora", h: () => opcoes(HORAS, Q.hora, "h") }
+  ];
+  function desenhaEtapa() {
+    const n = Q.etapa, e = ETAPAS[n];
+    $("progresso").style.width = 100 * (n + 1) / ETAPAS.length + "%"; $("barra").setAttribute("aria-valuenow", n + 1);
+    $("etapa").innerHTML = '<p class="conta">Pergunta ' + (n + 1) + " de " + ETAPAS.length + '</p><h2 tabindex="-1">' + e.t + "</h2><p>" + e.a + "</p><form>" + e.h() + '<p class="erro" id="erro" role="alert"></p>'
+      + (e.ok ? '<button class="btn">Continuar</button>' : "") + '</form><button type="button" class="link" id="voltar">Voltar</button>';
+    if (e.depois) e.depois();
+    document.querySelectorAll("#etapa .opcao").forEach(b => b.onclick = () => {
+      Q[e.campo] = b.dataset.v;
+      document.querySelectorAll("#etapa .opcao").forEach(x => x.setAttribute("aria-pressed", x === b));
+      setTimeout(segue, 200);
+    });
+    document.querySelector("#etapa form").onsubmit = ev => { ev.preventDefault(); if (!e.ok) return; const m = e.ok(); if (m) { $("erro").textContent = m; return; } segue(); };
+    $("voltar").onclick = () => { if (e.ok) e.ok(); if (n) ir("quiz", n - 1); else ir("inicio"); };
+    function segue() { if (Q.etapa !== n) return; guarda(); if (n < ETAPAS.length - 1) ir("quiz", n + 1); else ir("sorteio"); }
+  }
+
+  // ---------- sorteio ----------
+  const LUGAR = [[14, 31, -13], [38, 25, 7], [62, 29, -5], [20, 46, 9], [41, 48, -8], [61, 45, 10]];
+  function desenhaSorteio() {
+    const it = acha(INTENCOES, Q.intencao); if (!it) return ir("inicio", 0, true);
+    const urna = ANO.embaralha(SANTOS.filter(s => s.intencoes.includes(it.id)));
+    $("so-titulo").textContent = Q.nome + ", tire um papel";
+    $("so-texto").textContent = "As suas respostas separaram seis santos ligados a esta intenção: " + it.com + ". Antes de escolher, faça o sinal da cruz e, se quiser, reze:";
+    $("so-toque").textContent = "Toque em um dos papéis";
+    $("cesto").className = "cesto";
+    $("cesto").innerHTML = '<div class="fundo">' + SIMB.cestoFundo() + "</div>"
+      + urna.map((s, i) => '<button type="button" class="papel" aria-label="Papel ' + (i + 1) + '" style="left:' + LUGAR[i][0] + "%;top:" + LUGAR[i][1] + "%;--g:" + LUGAR[i][2] + 'deg">' + SIMB.papel() + "</button>").join("")
+      + '<div class="frente">' + SIMB.cestoFrente() + "</div>";
+    let tirou = false;
+    document.querySelectorAll("#cesto .papel").forEach((b, i) => b.onclick = () => {
+      if (tirou) return; tirou = true;
+      Q.santo = urna[i].id; guarda(); ANO.track("Sorteou");
+      $("cesto").classList.add("tirou"); b.classList.add("escolhido"); $("so-toque").textContent = "Abrindo o papel…";
+      setTimeout(() => { if (Q.santo) ir("revelacao", 0, false, true); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 300 : 1300);
+    });
+  }
+
+  // ---------- revelação e oferta ----------
+  const FASES = [
+    ["2027-01-01", "2027-02-09", "Os 40 primeiros dias", "De 1º de janeiro à véspera das Cinzas: entregar o ano a Deus, um dia de cada vez."],
+    ["2027-02-10", "2027-03-27", "Quaresma e Semana Santa", "Da Quarta-feira de Cinzas ao Sábado Santo: oração, jejum e caridade."],
+    ["2027-03-28", "2027-05-16", "Páscoa, e maio com Nossa Senhora", "Do Domingo da Ressurreição a Pentecostes."],
+    ["2027-05-17", "2027-11-27", "Tempo Comum", "A fé na rotina: a casa, o trabalho, o descanso, quem partiu e quem chegou."],
+    ["2027-11-28", "2027-12-31", "Advento e Natal", "Preparar o coração, agradecer o ano e esperar o próximo santo."]
+  ];
+  function desenhaRevelacao() {
+    const s = acha(SANTOS, Q.santo), it = acha(INTENCOES, Q.intencao), S = curto(s), nomes = lista(Q.nomes), hora = acha(HORAS, Q.hora).h;
+    const meu = s.g === "m" ? "O seu santo" : "A sua santa";
+    $("re-rotulo").textContent = meu + " de 2027";
+    $("bilhete").innerHTML = '<div class="estampa">' + SIMB.estampa(s.sim) + '</div><h2 tabindex="-1" id="re-nome">' + esc(s.nome) + '</h2><p class="quem">' + esc(s.quem) + "</p><p>" + esc(s.hist) + '</p><div class="tema"><p>Para o seu ano, ' + esc(Q.nome) + "</p><h3>" + esc(s.tema) + "</h3><p>" + esc(s.ano) + '</p></div><p class="festa">A Igreja ' + (s.g === "m" ? "o" : "a") + " recorda em " + data(s.festa[0], s.festa[1]) + ".</p>";
+    $("or-titulo").textContent = "A primeira oração de " + Q.nome;
+    $("or-texto").textContent = "Senhor, eu Vos entrego 2027, sem saber tudo o que ele traz. " + acha(ANOS, Q.ano).frase + " " + it.frase + " " + s.pede + " "
+      + (nomes ? "Eu Vos peço por " + nomes + ": acompanhai os seus passos. " : "Acompanhai os meus passos e os de quem eu amo. ") + s.nome + ", rogai por mim" + (nomes ? " e por " + nomes : "") + ". Amém.";
+    $("or-saude").hidden = it.id !== "saude";
+    $("convite").href = "https://wa.me/?text=" + encodeURIComponent((s.g === "m" ? "O meu santo" : "A minha santa") + " de 2027 é " + s.nome + ". Tire o seu papel também, é de graça e leva 1 minuto: " + C.LINK);
+
+    $("of-titulo").textContent = "Continue o ano com " + S;
+    $("ma-hora").textContent = hora;
+    $("ma-frase").textContent = s.manha;
+    $("ma-oracao").textContent = "Senhor, começo este dia convosco. Ajudai-me a viver o que " + S + " ensina: " + minus(s.ano) + (nomes ? " Guardai " + nomes + ", onde quer que estejam hoje." : " Guardai quem eu amo, onde quer que esteja hoje.") + " " + S + ", rogai por nós. Amém.";
+    $("ma-gesto").textContent = s.gesto;
+
+    $("situacoes").innerHTML = AMOSTRAS.map((a, i) => '<button type="button" class="opcao" data-i="' + i + '">' + esc(a.t) + "</button>").join("");
+    const sit = i => { document.querySelectorAll("#situacoes .opcao").forEach((b, j) => b.setAttribute("aria-pressed", i === j)); $("si-oracao").textContent = AMOSTRAS[i].o.replace(/\{S\}/g, S); };
+    document.querySelectorAll("#situacoes .opcao").forEach(b => b.onclick = () => { sit(+b.dataset.i); ANO.track("ExemploOracao"); }); sit(0);
+
+    const h = new Date(), hoje = h.getFullYear() + "-" + String(h.getMonth() + 1).padStart(2, "0") + "-" + String(h.getDate()).padStart(2, "0");
+    const festa = "2027-" + String(s.festa[1]).padStart(2, "0") + "-" + String(s.festa[0]).padStart(2, "0");
+    $("an-titulo").textContent = "O seu ano com " + S;
+    $("fases").innerHTML = FASES.filter(f => f[1] >= hoje).map(f => "<li><h3>" + f[2] + "</h3><p>" + f[3] + "</p>" + (festa >= f[0] && festa <= f[1] && festa >= hoje ? '<p class="dia">' + data(s.festa[0], s.festa[1]) + ": dia de " + esc(S) + "</p>" : "") + "</li>").join("");
+
+    $("pl-titulo").textContent = "Reze o ano inteiro com " + S;
+    $("pl-itens").innerHTML = ["A oração da manhã, todo dia às " + hora, "A oração do dia, feita na hora com o que você escrever", "Os nomes " + (nomes ? "de " + esc(nomes) : "de quem você ama") + " nas orações, e você pode acrescentar outros", "A sua página, com as orações guardadas para rezar de novo"].map(x => "<li>" + x + "</li>").join("");
+    desenhaPlanos(S);
+    if (!C.VENDA_ABERTA) $("bloco-plano").innerHTML = "<p>As assinaturas estão pausadas no momento. O sorteio continua aberto.</p>";
+    $("refazer").hidden = false;
+    ANO.track("Revelou", "ViewContent", { content_name: "Meu Santo do Ano" });
+    if (window.IntersectionObserver) { const io = new IntersectionObserver(en => { if (en[0].isIntersecting) { ANO.track("Oferta"); io.disconnect(); } }, { threshold: .3 }); io.observe($("bloco-plano")); }
+  }
+
+  let plano = C.PLANO_PADRAO === "anual" ? "anual" : "mensal";
+  function desenhaPlanos(S) {
+    if (!$("planos")) return;
+    const eco = C.PRECO_MENSAL * 12 - C.PRECO_ANUAL;
+    const P = [["mensal", "Mensal", "R$ " + reais(C.PRECO_MENSAL), "por mês", ""], ["anual", "Anual", "R$ " + reais(C.PRECO_ANUAL), "por ano", "Sai por R$ " + reais(C.PRECO_ANUAL / 12) + " por mês" + (eco > 0 ? ". São R$ " + reais(eco) + " a menos em 12 meses" : "")]];
+    $("planos").innerHTML = "<legend>Escolha o plano</legend>" + P.map(p => '<label class="plano"><input type="radio" name="plano" id="pl-' + p[0] + '" value="' + p[0] + '"' + (p[0] === plano ? " checked" : "") + "><span><b>" + p[1] + "</b>" + (p[4] ? "<small>" + p[4] + "</small>" : "") + "</span><span class=\"valor\"><b>" + p[2] + "</b><small>" + p[3] + "</small></span></label>").join("");
+    const regra = () => { $("pl-regra").textContent = plano === "anual" ? "Assinatura com renovação automática: R$ " + reais(C.PRECO_ANUAL) + " hoje e a cada 12 meses, até você cancelar." : "Assinatura com renovação automática: R$ " + reais(C.PRECO_MENSAL) + " hoje e a cada mês, até você cancelar."; };
+    document.querySelectorAll("#planos input").forEach(i => i.onchange = () => { plano = i.value; regra(); $("erro-compra").textContent = ""; });
+    $("assinar").textContent = "Quero rezar com " + S; $("assinar").disabled = false; regra();
+  }
+  document.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => $(b.dataset.ir).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+
+  $("assinar").onclick = async function () {
+    const b = this, escolhido = plano, base = escolhido === "anual" ? C.CHECKOUT_ANUAL : C.CHECKOUT_MENSAL, valor = escolhido === "anual" ? C.PRECO_ANUAL : C.PRECO_MENSAL, texto = b.textContent;
+    if (!base) { $("erro-compra").textContent = "Página em teste: aqui abre o pagamento da Kiwify, quando o link do checkout for colocado no config.js."; return; }
+    b.disabled = true; b.textContent = "Abrindo o pagamento…"; $("erro-compra").textContent = "";
+    ANO.track("Checkout", "InitiateCheckout", { value: valor, currency: "BRL", content_name: "Meu Santo do Ano" });
+    const u = new URL(base), ref = ANO.id(16);
+    Object.keys(ANO.ORIGEM).forEach(k => { if (k.startsWith("utm_") || k === "src") u.searchParams.set(k, ANO.ORIGEM[k]); });
+    u.searchParams.set("s1", Q.santo); u.searchParams.set("s2", ref); u.searchParams.set("sck", "ano-" + ref);
+    if (C.SERVIDOR_PRONTO) {  // guarda as respostas antes de pagar; se o servidor falhar, a venda segue e a página pede os dados depois
+      try { await ANO.pede("/api/ano/pedido", { ref, plano: escolhido, quiz: { intencao: Q.intencao, ano: Q.ano, nome: Q.nome, nomes: Q.nomes, hora: Q.hora, santo: Q.santo }, origem: ANO.ORIGEM }); } catch (e) {}
+    }
+    location.href = u.href;
+    setTimeout(() => { b.disabled = false; b.textContent = texto; }, 4000);
+  };
+  addEventListener("pageshow", e => { if (e.persisted && Q.santo) desenhaPlanos(curto(acha(SANTOS, Q.santo))); });
+
+  // ---------- começo ----------
+  $("cena").innerHTML = SIMB.cena();
+  $("contato").href = "mailto:" + C.CONTATO; $("contato").textContent = C.CONTATO;
+  try { history.replaceState({ tela: "inicio" }, ""); } catch (e) {}
+  desenhaInicio(); ANO.pixel(); ANO.track("Entrou");
+}
+</script>
+</body>
+</html>
