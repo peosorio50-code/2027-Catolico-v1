@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obrigado · Meu Santo do Ano</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1636">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script src="config.js"></script>
+<script src="comum.js"></script>
+</head>
+<body>
+<header class="topo">Meu Santo Protetor</header>
+<main>
+  <section class="faixa"><div class="miolo" aria-live="polite">
+    <h1 id="titulo">Obrigado. O seu ano de oração vai começar.</h1>
+    <p id="texto">Estamos confirmando o pagamento e preparando a sua página. No cartão, leva poucos segundos. No Pix, até alguns minutos depois de pagar.</p>
+    <a class="btn" id="abrir" hidden></a>
+    <p class="aviso">O link da sua página também vai para o e-mail da compra. Se não encontrar, olhe no spam e em Promoções.</p>
+  </div></section>
+  <section class="faixa clara" id="sem" hidden><div class="miolo">
+    <h2>Quer receber o link de novo?</h2>
+    <form id="form"><label class="campo" for="email">O e-mail da compra</label><input type="email" id="email" autocomplete="email" required>
+      <p class="erro" id="erro" role="alert"></p><button class="btn" style="margin-top:14px">Mandar o meu link</button></form>
+    <p class="nota">Se precisar de ajuda, escreva para <a id="contato" href="#"></a>.</p>
+  </div></section>
+</main>
+<footer><p>Meu Santo Protetor · material devocional católico. Não somos uma paróquia.</p><p><a href="privacidade.html">Privacidade</a></p></footer>
+<script>
+{
+  const { C, ls } = ANO, $ = id => document.getElementById(id), ref = ls("ano_ref") || "", espera = ms => new Promise(f => setTimeout(f, ms));
+  $("contato").href = "mailto:" + C.CONTATO; $("contato").textContent = C.CONTATO; ANO.track("Obrigado");
+  async function procura() {
+    if (!/^[a-z0-9]{16}$/.test(ref)) { $("sem").hidden = false; $("texto").textContent = "Assim que o pagamento for confirmado, o link da sua página chega no e-mail da compra."; return; }
+    for (let i = 0; i < 90; i++) {  // cerca de 6 minutos
+      try {
+        const j = await ANO.pede("/api/ano/status?ref=" + ref);
+        if (j.pago) {
+          ls("ano_pago", ref);
+          const falta = !/minha\.html/.test(j.area);
+          $("titulo").textContent = "Pagamento confirmado"; $("texto").textContent = falta ? "Falta só o seu sorteio, para as orações saírem com o seu nome." : "A sua página está pronta, com a primeira oração.";
+          $("abrir").href = j.area; $("abrir").textContent = falta ? "Fazer o meu sorteio" : "Abrir a minha página"; $("abrir").hidden = false; $("sem").hidden = true; return;
+        }
+      } catch (e) {}
+      if (i === 8) $("sem").hidden = false;
+      await espera(i < 20 ? 3000 : 5000);
+    }
+    $("texto").textContent = "A confirmação ainda não chegou. Se você pagou, o link da sua página vai para o e-mail da compra assim que o pagamento cair.";
+  }
+  $("form").onsubmit = async ev => {
+    ev.preventDefault(); const b = ev.target.querySelector("button"); b.disabled = true; $("erro").textContent = "";
+    try { const j = await ANO.pede("/api/ano/reenviar", { email: $("email").value }); if (!j.ok) throw 0; $("form").innerHTML = "<p>Se houver uma assinatura com esse e-mail, o link chega em alguns minutos.</p>"; }
+    catch (e) { b.disabled = false; $("erro").textContent = "Não deu certo. Confira o e-mail e tente de novo."; }
+  };
+  procura();
+}
+</script>
+</body>
+</html>

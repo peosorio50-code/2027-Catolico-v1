@@ -2,7 +2,7 @@
    Regras: só fatos seguros sobre a vida de cada um; o santo intercede, quem concede as graças é Deus; nenhuma promessa de resultado.
    Campos de cada santo:
      festa: [dia, mês] em que a Igreja o recorda · sim: símbolo do desenho (simbolos.js) · intencoes: de quais sorteios ele participa
-     tema: o que ele ensina no ano · pede: a frase dele na primeira oração · manha/gesto: a amostra da oração da manhã */
+     tema: o que ele ensina no ano · pede: a frase dele na primeira oração · manha/gesto: a amostra da oração de cada dia */
 window.SANTOS = [
   { id: "jose", nome: "São José", g: "m", festa: [19, 3], sim: "lirio", intencoes: ["familia", "trabalho"],
     quem: "Esposo de Maria e guarda de Jesus",

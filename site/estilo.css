@@ -149,3 +149,38 @@ footer p + p { margin-top: 8px; }
 @keyframes estouro { 0% { transform: scale(.25); opacity: 0; } 22% { transform: scale(.95); opacity: 1; } 70% { transform: scale(1.05); opacity: .85; } 100% { transform: scale(1.1); opacity: 0; } }
 @media (min-width: 700px) { .miolo { padding: 0 24px; } .abertura { padding-bottom: 52px; } .bilhete { padding: 34px 44px 32px; } .tema { margin-left: -44px; margin-right: -44px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* página da assinante e de obrigado */
+.menu { position: sticky; top: 0; z-index: 5; display: flex; background: #fff; border-bottom: 1px solid var(--linha); }
+.menu a { flex: 1; text-align: center; padding: 13px 4px; min-height: 48px; font-weight: 500; font-size: 15.5px; color: var(--azul); text-decoration: none; }
+.menu a:active { background: #eef1fa; }
+.cabeca { display: flex; align-items: center; gap: 16px; }
+.cabeca .estampa { flex: none; width: 92px; }
+.cabeca .estampa svg { width: 100%; }
+.cabeca p { color: var(--ouro-claro); font-size: 15.5px; }
+.cabeca h1 { color: #fff7e6; font-size: clamp(27px, 7.4vw, 36px); line-height: 1.08; margin-top: 3px; }
+.pagina .noite { padding: 24px 0 28px; }
+.pagina .faixa { padding: 34px 0; scroll-margin-top: 49px; }
+.hoje { background: #fff; border-radius: 18px; padding: 20px; box-shadow: 0 12px 34px rgba(23,41,90,.14); }
+.hoje > * + * { margin-top: 14px; }
+.hoje .oracao, .item .oracao { background: none; border: 0; padding: 0; }
+.quando { font-size: 15px; color: var(--ouro-texto); font-weight: 500; }
+textarea { width: 100%; min-height: 132px; resize: vertical; font: 400 18px/1.45 var(--sans); padding: 14px 15px; border-radius: 12px; border: 1.5px solid #cbbd9f; background: #fff; color: var(--texto); }
+input[type=email] { width: 100%; font: 400 19px/1.3 var(--sans); padding: 14px 15px; border-radius: 12px; border: 1.5px solid #cbbd9f; background: #fff; color: var(--texto); }
+.apoio { background: #fff; border: 2px solid var(--erro); border-radius: 14px; padding: 16px 18px; }
+.apoio a { display: inline-block; font-weight: 600; font-size: 19px; color: var(--erro); padding: 8px 0; }
+.item { background: #fff; border: 1px solid var(--linha); border-radius: 14px; }
+.item + .item { margin-top: 10px; }
+.item summary { cursor: pointer; padding: 14px 16px; min-height: 50px; list-style: none; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary b { display: block; font: 600 21px/1.2 var(--serif); color: var(--azul); }
+.item summary small { font-size: 14.5px; color: var(--suave); }
+.item > div { padding: 0 16px 16px; }
+.item > div > * + * { margin-top: 12px; }
+.seu { color: var(--suave); font-size: 16px; }
+.lig { display: flex; align-items: center; gap: 14px; padding: 10px 0; min-height: 48px; cursor: pointer; }
+.lig input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--azul); }
+select { width: 100%; font: 400 18px/1.3 var(--sans); padding: 13px 15px; border-radius: 12px; border: 1.5px solid #cbbd9f; background: #fff; color: var(--texto); }
+.btn.claro { background: #fff; color: var(--azul); border: 1.5px solid var(--azul); box-shadow: none; }
+.feito { color: #14713d; font-weight: 500; }
+.feito:empty { display: none; }

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu Santo do Ano</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B1636">
+<meta name="apple-mobile-web-app-title" content="Meu Santo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script src="config.js"></script>
+<script src="comum.js"></script>
+<script src="santos.js"></script>
+<script src="simbolos.js"></script>
+</head>
+<body class="pagina">
+<!-- Página da assinante. Não tem pixel de anúncio: o que ela escreve aqui é oração. -->
+<header class="topo">Meu Santo Protetor</header>
+<main>
+  <section id="aviso" class="faixa"><div class="miolo" id="aviso-texto"><p>Abrindo a sua página…</p></div></section>
+
+  <div id="area" hidden>
+    <nav class="menu" aria-label="Partes da página"><a href="#hoje">Hoje</a><a href="#pedir">Pedir</a><a href="#guardadas">Guardadas</a><a href="#ajustes">Ajustes</a></nav>
+    <div class="noite"><div class="miolo cabeca"><div class="estampa" id="estampa"></div><div><p id="ca-data"></p><h1 id="ca-nome"></h1></div></div></div>
+
+    <section class="faixa" id="hoje"><div class="miolo">
+      <p class="aviso" id="aviso-plano" hidden></p>
+      <article class="hoje">
+        <p class="quando" id="ho-rotulo"></p>
+        <h2 id="ho-titulo"></h2>
+        <p class="destaque" id="ho-frase"></p>
+        <p class="oracao" id="ho-oracao"></p>
+        <p class="gesto"><b>Um gesto para hoje</b><span id="ho-gesto"></span></p>
+      </article>
+    </div></section>
+
+    <section class="faixa clara" id="pedir"><div class="miolo">
+      <h2>Peça a sua oração</h2>
+      <div id="pe-form">
+        <p>Conte com as suas palavras o que você está vivendo. Pode ser um pedido, um agradecimento ou um desabafo.</p>
+        <form id="form-pedir">
+          <label class="campo" for="texto">O que você traz hoje?</label>
+          <textarea id="texto" maxlength="600"></textarea>
+          <p class="erro" id="pe-erro" role="alert"></p>
+          <button class="btn" id="pe-botao" style="margin-top:14px">Fazer a minha oração</button>
+        </form>
+        <p class="nota" style="margin-top:12px">Uma por dia. As orações são escritas com a ajuda de inteligência artificial. Se falar de outra pessoa, use só o primeiro nome.</p>
+      </div>
+      <div id="pe-apoio"></div>
+      <div id="pe-pronta" aria-live="polite"></div>
+    </div></section>
+
+    <section class="faixa" id="guardadas"><div class="miolo">
+      <h2>Orações guardadas</h2>
+      <div id="gu-lista"><button class="btn claro" id="gu-abrir">Ver as minhas orações</button></div>
+    </div></section>
+
+    <section class="faixa azul"><div class="miolo">
+      <h2 id="sa-nome"></h2>
+      <p id="sa-hist"></p>
+      <p><b id="sa-tema"></b></p>
+      <p id="sa-ano"></p>
+      <p id="sa-festa"></p>
+    </div></section>
+
+    <section class="faixa" id="ajustes"><div class="miolo">
+      <h2>Ajustes</h2>
+      <form id="form-ajustes">
+        <h3>Por quem você reza</h3>
+        <div id="aj-nomes"></div>
+        <button type="button" class="link" id="aj-mais">+ Acrescentar um nome</button>
+        <label class="campo" for="aj-hora">A que horas a oração chega</label>
+        <select id="aj-hora"></select>
+        <label class="lig"><input type="checkbox" id="aj-email"><span>Receber por e-mail</span></label>
+        <button class="btn" style="margin-top:8px">Salvar</button>
+        <p class="feito" id="aj-feito" role="status"></p><p class="erro" id="aj-erro" role="alert"></p>
+      </form>
+      <div id="notificacao" hidden>
+        <h3>Notificação no celular</h3>
+        <p id="no-texto" style="margin:8px 0 14px"></p>
+        <button class="btn claro" id="no-botao">Ligar neste aparelho</button>
+        <p class="feito" id="no-feito" role="status"></p><p class="erro" id="no-erro" role="alert"></p>
+      </div>
+      <h3 style="margin-top:30px">A sua assinatura</h3>
+      <p id="as-texto"></p>
+      <p>Para cancelar, use o link da Kiwify que chegou no e-mail da compra ou escreva para <a class="contato" href="#"></a>. Para trocar de santo, também é só escrever.</p>
+      <a class="btn verde" id="convite" target="_blank" rel="noopener">Convidar alguém para o sorteio</a>
+    </div></section>
+  </div>
+</main>
+<footer>
+  <p>Material devocional católico. Não somos uma paróquia, e nada aqui substitui a missa, os sacramentos ou a conversa com um padre.</p>
+  <p>Em um momento muito difícil, ligue 188 (CVV, de graça, a qualquer hora). Em caso de violência, ligue 180.</p>
+  <p><a href="privacidade.html">Privacidade</a> · <a class="contato" href="#"></a></p>
+</footer>
+
+<script>
+{
+  const { C, ls, esc, data } = ANO, $ = id => document.getElementById(id);
+  const daUrl = (new URLSearchParams(location.search).get("t") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40), T = daUrl || ls("ano_t") || "";
+  document.querySelectorAll(".contato").forEach(a => { a.href = "mailto:" + C.CONTATO; a.textContent = C.CONTATO; });
+  let A = null;
+
+  function aviso(h) { $("area").hidden = true; $("aviso").hidden = false; $("aviso-texto").innerHTML = h; }
+  const semLink = titulo => {
+    aviso("<h1>" + titulo + '</h1><p>Escreva o e-mail que você usou na compra, e mandamos o link da sua página de novo.</p><form id="form-link"><label class="campo" for="email">O seu e-mail</label><input type="email" id="email" autocomplete="email" required><p class="erro" id="li-erro" role="alert"></p><button class="btn" style="margin-top:14px">Mandar o meu link</button></form>');
+    $("form-link").onsubmit = async ev => {
+      ev.preventDefault(); const b = ev.target.querySelector("button"); b.disabled = true;
+      try { const j = await ANO.pede("/api/ano/reenviar", { email: $("email").value }); if (!j.ok) throw 0; $("form-link").innerHTML = "<p>Se houver uma assinatura com esse e-mail, o link chega em alguns minutos. Olhe também no spam e em Promoções.</p>"; }
+      catch (e) { b.disabled = false; $("li-erro").textContent = "Não deu certo. Confira o e-mail e tente de novo."; }
+    };
+  };
+
+  async function carrega(silencioso) {
+    if (!T) return semLink("Encontre a sua página");
+    let j; try { j = await ANO.pede("/api/ano/area?t=" + encodeURIComponent(T), null, 15000); } catch (e) {
+      if (silencioso) return;
+      aviso('<h1>Sem conexão agora</h1><p>Não conseguimos abrir a sua página. Confira a internet e tente de novo.</p><button class="btn" id="de-novo">Tentar de novo</button>'); $("de-novo").onclick = () => { aviso("<p>Abrindo a sua página…</p>"); carrega(); }; return;
+    }
+    if (!j.ok) return semLink("Este link não está completo");
+    ls("ano_t", T);
+    if (j.falta_quiz) return location.replace(j.quiz);
+    if (j.encerrada) return aviso("<h1>" + (j.nome ? esc(j.nome) + ", a" : "A") + ' sua assinatura terminou</h1><p>Obrigado por rezar conosco. Se quiser voltar, assine de novo com o mesmo e-mail, e a sua página continua de onde parou.</p><a class="btn" href="' + esc(j.assinar) + '">Voltar a rezar com o meu santo</a>');
+    A = j; desenha();
+  }
+
+  function dia(x) { $("ho-rotulo").textContent = x.rotulo; $("ho-titulo").textContent = x.titulo; $("ho-titulo").hidden = x.titulo === x.rotulo; $("ho-frase").textContent = x.frase; $("ho-oracao").textContent = x.oracao; $("ho-gesto").textContent = x.gesto; $("ca-data").textContent = x.data.charAt(0).toUpperCase() + x.data.slice(1); }
+
+  function desenha() {
+    const s = A.santo; $("aviso").hidden = true; $("area").hidden = false;
+    $("estampa").innerHTML = SIMB.estampa(s.sim); $("ca-nome").textContent = A.nome + ", reze com " + s.curto; dia(A.hoje);
+    $("sa-nome").textContent = s.nome; $("sa-hist").textContent = s.hist; $("sa-tema").textContent = "Para o seu ano: " + s.tema; $("sa-ano").textContent = s.ano;
+    $("sa-festa").textContent = "A Igreja " + (s.g === "m" ? "o" : "a") + " recorda em " + data(s.festa[0], s.festa[1]) + ".";
+    const ap = $("aviso-plano"); ap.hidden = A.status === "ativa";
+    ap.textContent = A.status === "cancelada" ? "A sua assinatura foi cancelada. A página continua aberta até " + A.ate + "." : "O último pagamento não passou. Atualize a forma de pagamento pelo link da Kiwify que chegou no seu e-mail, para não perder o acesso.";
+    $("as-texto").textContent = A.status === "cancelada" ? "Cancelada. O acesso vai até " + A.ate + ", e nenhuma cobrança nova será feita." : "Plano " + A.plano + ". " + (A.status === "atrasada" ? "O último pagamento não passou." : "O período pago vai até " + A.ate + " e renova sozinho.");
+    pedida(A.pedida, A.pode_pedir); ajustes(); notificacao();
+    $("convite").href = "https://wa.me/?text=" + encodeURIComponent("Eu rezo este ano com " + s.nome + ". Tire o seu papel do cestinho também, é de graça e leva 1 minuto: " + C.LINK);
+    if (location.hash.length > 1 && $(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
+  }
+
+  // ---------- pedir uma oração ----------
+  const APOIO = {
+    cvv: '<p><b>Você não precisa passar por isso sem companhia.</b> Fale agora com alguém do CVV. É de graça, em sigilo e a qualquer hora.</p><a href="tel:188">Ligar para o 188</a><p>Se houver perigo agora, ligue 192 (SAMU) ou vá ao pronto-socorro mais perto.</p>',
+    180: '<p><b>Violência não se resolve só com oração.</b> Você tem direito a proteção. A Central de Atendimento à Mulher orienta de graça e em sigilo, a qualquer hora.</p><a href="tel:180">Ligar para o 180</a><p>Em perigo agora, ligue 190.</p>'
+  };
+  function apoio(v) {
+    v = v || [];
+    $("pe-apoio").innerHTML = v.filter(k => APOIO[k]).map(k => '<div class="apoio" style="margin-top:16px">' + APOIO[k] + "</div>").join("") + (v.includes("saude") && !v.includes("cvv") ? '<p class="aviso" style="margin-top:16px">A oração caminha junto com o cuidado médico. Se for o caso, procure também um profissional de saúde.</p>' : "");
+  }
+  function pedida(x, pode) {
+    $("pe-form").hidden = !pode;
+    if (x) apoio(x.apoio); else if (!pode) $("pe-apoio").innerHTML = "";
+    $("pe-pronta").innerHTML = x ? '<h3 style="margin-top:18px">' + esc(x.titulo) + '</h3><p class="oracao" style="margin-top:10px">' + esc(x.oracao) + '</p><p class="nota" style="margin-top:12px">Ela fica guardada aqui na sua página. Amanhã você pode pedir outra.</p>' : pode ? "" : '<p style="margin-top:12px">A oração de hoje já foi pedida. Amanhã você pode pedir outra.</p>';
+  }
+  $("form-pedir").onsubmit = async ev => {
+    ev.preventDefault(); const b = $("pe-botao"), texto = $("texto").value.trim();
+    if (texto.length < 5) { $("pe-erro").textContent = "Escreva um pouco mais, para a oração sair com o que você está vivendo."; return; }
+    b.disabled = true; b.textContent = "Escrevendo a sua oração…"; $("pe-erro").textContent = ""; $("pe-pronta").innerHTML = '<p class="nota" style="margin-top:12px">Leva alguns segundos. Aproveite para fazer o sinal da cruz.</p>';
+    try {
+      const j = await ANO.pede("/api/ano/oracao", { t: T, texto }, 130000);
+      if (j.ok) { A.pedida = j.pedida; A.pode_pedir = false; pedida(j.pedida, false); $("texto").value = ""; zeraGuardadas(); }
+      else if (j.erro === "ja_pediu" || j.erro === "escrevendo") { apoio(j.apoio); $("pe-pronta").innerHTML = ""; $("pe-erro").textContent = j.erro === "ja_pediu" ? "A oração de hoje já foi pedida. Amanhã você pode pedir outra." : "A sua oração ainda está sendo escrita. Espere um minuto e abra a página de novo."; }
+      else { apoio(j.apoio); $("pe-pronta").innerHTML = ""; if (j.enquanto) { $("pe-erro").textContent = "A oração não saiu agora. O seu pedido de hoje continua valendo: tente de novo em alguns minutos. Enquanto isso, reze:"; $("pe-pronta").innerHTML = '<p class="oracao" style="margin-top:12px">' + esc(j.enquanto) + "</p>"; } else $("pe-erro").textContent = "Não deu certo agora. Tente de novo em alguns minutos."; }
+    } catch (e) { $("pe-pronta").innerHTML = ""; $("pe-erro").textContent = "A conexão caiu. Abra a página de novo em um minuto: a oração pode ter ficado pronta."; }
+    b.disabled = false; b.textContent = "Fazer a minha oração";
+  };
+
+  // ---------- guardadas ----------
+  const item = (attr, titulo, sub, corpo) => '<details class="item" ' + attr + "><summary><b>" + esc(titulo) + "</b><small>" + esc(sub) + "</small></summary><div>" + corpo + "</div></details>";
+  function zeraGuardadas() { $("gu-lista").innerHTML = '<button class="btn claro" id="gu-abrir">Ver as minhas orações</button>'; $("gu-abrir").onclick = guardadas; }
+  async function guardadas() {
+    const b = $("gu-abrir"); b.disabled = true; b.textContent = "Abrindo…";
+    let j; try { j = await ANO.pede("/api/ano/guardadas?t=" + encodeURIComponent(T), null, 15000); if (!j.dias) throw 0; } catch (e) { b.disabled = false; b.textContent = "Tentar de novo"; return; }
+    const ped = j.pedidas.map(x => item('data-id="' + x.id + '"', x.titulo, x.data, '<p class="seu">Você escreveu: ' + esc(x.pedido) + '</p><p class="oracao">' + esc(x.oracao) + '</p><button type="button" class="link apagar">Apagar esta oração</button>')).join("");
+    const dias = j.dias.map(x => item('data-d="' + x.d + '"', x.titulo, x.data, "<p>Abrindo…</p>")).join("");
+    $("gu-lista").innerHTML = '<h3>As que você pediu</h3><div style="margin:10px 0 26px">' + (ped || '<p class="seu">As orações que você pedir ficam guardadas aqui.</p>') + '</div><h3>As dos dias anteriores</h3><div style="margin-top:10px">' + (dias || '<p class="seu">A partir de amanhã, as orações que já passaram aparecem aqui.</p>') + "</div>";
+    $("gu-lista").querySelectorAll("[data-d]").forEach(d => d.addEventListener("toggle", async () => {
+      if (!d.open || d.dataset.ok) return; const v = d.querySelector("div");
+      try { const x = await ANO.pede("/api/ano/dia?t=" + encodeURIComponent(T) + "&d=" + d.dataset.d); if (!x.oracao) throw 0; d.dataset.ok = 1; v.innerHTML = '<p class="destaque">' + esc(x.frase) + '</p><p class="oracao">' + esc(x.oracao) + '</p><p class="gesto"><b>Um gesto</b>' + esc(x.gesto) + "</p>"; }
+      catch (e) { v.innerHTML = "<p>Não abriu agora. Feche e toque de novo.</p>"; }
+    }));
+    $("gu-lista").querySelectorAll(".apagar").forEach(b => b.onclick = async () => {
+      if (!b.dataset.certo) { b.dataset.certo = 1; b.textContent = "Toque de novo para apagar de vez"; return; }
+      const d = b.closest("details"), id = +d.dataset.id;
+      try { const j = await ANO.pede("/api/ano/apagar", { t: T, id }); if (!j.ok) throw 0; d.remove(); if (A.pedida && A.pedida.id === id) { A.pedida = null; pedida(null, false); } } catch (e) { b.textContent = "Não apagou. Toque para tentar de novo"; }
+    });
+  }
+  $("gu-abrir").onclick = guardadas;
+
+  // ---------- ajustes ----------
+  const linha = (v, i) => '<label class="campo" for="an' + i + '">' + (i + 1) + 'ª pessoa</label><input type="text" id="an' + i + '" maxlength="40" autocomplete="off" value="' + esc(v) + '">';
+  function ajustes() {
+    $("aj-nomes").innerHTML = A.nomes.concat(["", ""]).slice(0, Math.min(8, Math.max(3, A.nomes.length + 1))).map(linha).join(""); $("aj-mais").hidden = $("aj-nomes").querySelectorAll("input").length >= 8;
+    $("aj-hora").innerHTML = HORAS.map(h => '<option value="' + h.id + '"' + (h.id === A.hora ? " selected" : "") + ">" + esc(h.nome) + ", às " + h.h + "</option>").join(""); $("aj-email").checked = A.email;
+  }
+  $("aj-mais").onclick = () => { const n = $("aj-nomes").querySelectorAll("input").length; $("aj-nomes").insertAdjacentHTML("beforeend", linha("", n)); $("an" + n).focus(); $("aj-mais").hidden = n >= 7; };
+  $("form-ajustes").onsubmit = async ev => {
+    ev.preventDefault(); $("aj-feito").textContent = $("aj-erro").textContent = "";
+    try {
+      const j = await ANO.pede("/api/ano/ajustes", { t: T, nomes: [...$("aj-nomes").querySelectorAll("input")].map(i => ANO.nome(i.value)).filter(Boolean), hora: $("aj-hora").value, email: $("aj-email").checked });
+      if (!j.ok) throw 0; Object.assign(A, { nomes: j.nomes, hora: j.hora, email: j.email, hoje: j.hoje }); dia(A.hoje); ajustes(); $("aj-feito").textContent = "Salvo. A oração de hoje já está com os novos nomes.";
+    } catch (e) { $("aj-erro").textContent = "Não salvou. Confira a internet e tente de novo."; }
+  };
+
+  // ---------- notificação ----------
+  const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), naTela = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const chave = v => { const b = atob((v + "=".repeat((4 - v.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+  function notificacao() {
+    if (!A.vapid) return;
+    const pode = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+    if (!pode && !(iphone && !naTela)) return;
+    $("notificacao").hidden = false; $("notificacao").style.marginTop = "30px";
+    if (!pode) { $("no-botao").hidden = true; $("no-texto").innerHTML = "No iPhone, primeiro coloque esta página na tela de início: toque no botão <b>Compartilhar</b> do Safari, depois em <b>Adicionar à Tela de Início</b>. Abra por lá, e o botão de ligar a notificação aparece aqui."; return; }
+    $("no-texto").textContent = "Um aviso no horário que você escolheu, com a oração do dia.";
+    if (Notification.permission === "granted") navigator.serviceWorker.getRegistration().then(r => r && r.pushManager.getSubscription()).then(s => { if (s) ligada(); }).catch(() => {});
+  }
+  function ligada() { $("no-botao").hidden = true; $("no-feito").textContent = "Notificação ligada neste aparelho."; }
+  $("no-botao").onclick = async () => {
+    $("no-erro").textContent = ""; $("no-botao").disabled = true;
+    try {
+      if (await Notification.requestPermission() !== "granted") { $("no-erro").textContent = "A notificação está bloqueada neste aparelho. Para ligar, permita as notificações deste site nas configurações do navegador."; return; }
+      await navigator.serviceWorker.register("sw.js"); const r = await navigator.serviceWorker.ready;
+      const s = await r.pushManager.getSubscription() || await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chave(A.vapid) });
+      const j = await ANO.pede("/api/ano/push", { t: T, sub: s.toJSON() }); if (!j.ok) throw 0; ligada();
+    } catch (e) { $("no-erro").textContent = "Não conseguimos ligar agora. O e-mail continua chegando normalmente."; }
+    finally { $("no-botao").disabled = false; }
+  };
+
+  // página deixada aberta de um dia para o outro: busca a oração nova sem apagar o que a pessoa está escrevendo
+  let visto = Date.now();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && A && Date.now() - visto > 1800000 && !$("texto").value.trim()) { visto = Date.now(); carrega(true); } });
+  carrega();
+}
+</script>
+</body>
+</html>

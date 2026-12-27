@@ -40,9 +40,9 @@ window.ANO = (function () {
       t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
     fbq("init", C.PIXEL); fbq("track", "PageView");
   }
-  function pede(caminho, corpo, ms) {
+  function pede(caminho, corpo, ms) {  // sem corpo, é uma consulta (GET)
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms || 9000);
-    return fetch(C.API + caminho, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo), signal: ctl.signal })
+    return fetch(C.API + caminho, corpo ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo), signal: ctl.signal } : { signal: ctl.signal, cache: "no-store" })
       .then(r => r.json()).finally(() => clearTimeout(t));
   }
 

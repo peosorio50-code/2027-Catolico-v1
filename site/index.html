@@ -89,6 +89,16 @@
     </div>
   </div>
 
+  <div class="faixa azul" id="entregue" hidden>
+    <div class="miolo">
+      <h2>A sua página está pronta</h2>
+      <p id="en-texto">Nela você encontra a oração de cada dia e pode pedir a sua.</p>
+      <a class="btn" id="abrir-area">Abrir a minha página</a>
+      <p class="erro" id="en-erro" role="alert"></p>
+    </div>
+  </div>
+
+  <div id="oferta">
   <div class="faixa azul">
     <div class="miolo">
       <h2 id="of-titulo"></h2>
@@ -99,10 +109,10 @@
 
   <div class="faixa">
     <div class="miolo">
-      <h2>De manhã, a oração chega pronta</h2>
+      <h2>Todo dia, uma oração chega pronta</h2>
       <p>No horário que você escolheu, com um traço da vida do santo, uma oração curta e um gesto para o dia.</p>
       <article class="mensagem">
-        <header><span id="ma-hora"></span><span>Oração da manhã</span></header>
+        <header><span id="ma-hora"></span><span>A oração de hoje</span></header>
         <p class="destaque" id="ma-frase"></p>
         <p id="ma-oracao"></p>
         <p class="gesto"><b>O gesto de hoje</b><span id="ma-gesto"></span></p>
@@ -113,7 +123,7 @@
 
   <div class="faixa clara">
     <div class="miolo">
-      <h2>Quando precisar, você pede a oração do dia</h2>
+      <h2>Quando precisar, você pede uma oração</h2>
       <p>Escreva com as suas palavras o que está carregando. A oração é feita na hora, para aquele momento. Toque para ver:</p>
       <div class="situacoes" id="situacoes"></div>
       <p class="oracao" id="si-oracao" aria-live="polite"></p>
@@ -138,6 +148,7 @@
         <button class="btn" id="assinar"></button>
         <p class="erro" id="erro-compra" role="alert"></p>
         <p class="nota" id="pl-regra"></p>
+        <p class="nota">Ao assinar, você concorda que usemos as suas respostas para preparar as suas orações, como explica a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</p>
       </div>
       <p class="garantia"><b>Garantia de 7 dias.</b> Reze uma semana. Se não for para você, peça o reembolso pela Kiwify e devolvemos o valor.</p>
     </div>
@@ -146,7 +157,7 @@
   <div class="faixa">
     <div class="miolo faq">
       <h2>Perguntas frequentes</h2>
-      <details><summary>Como eu recebo as orações?</summary><p>Você ganha uma página só sua, que abre no celular. A oração da manhã chega por e-mail e, se você permitir, por notificação no horário que escolheu. Não precisa instalar nada.</p></details>
+      <details><summary>Como eu recebo as orações?</summary><p>Você ganha uma página só sua, que abre no celular. A oração de cada dia chega por e-mail no horário que você escolheu. Se quiser, ligue também a notificação no celular, pela sua página. No iPhone, é preciso antes colocar a página na tela de início, e lá mostramos como.</p></details>
       <details><summary>Como faço para cancelar?</summary><p>Quando quiser, pelo link da Kiwify que chega no e-mail da compra ou escrevendo para nós. Ao cancelar, a próxima cobrança não acontece, e você continua com acesso até o fim do período já pago.</p></details>
       <details><summary>O sorteio é coisa da Igreja?</summary><p>É um costume de devoção, não uma obrigação nem um sacramento. Santa Faustina o registrou no Diário, n. 360. O santo não prevê o futuro nem traz sorte: é um companheiro de oração, que intercede por nós. Quem concede as graças é Deus.</p></details>
       <details><summary>Quem escreve as orações?</summary><p>A equipe do Meu Santo Protetor, com a ajuda de inteligência artificial e dentro de regras fixas, para seguir a fé católica. As orações não são escritas por um padre e não substituem a missa, os sacramentos nem a direção espiritual.</p></details>
@@ -154,6 +165,7 @@
       <details><summary>E se eu estiver em um momento muito difícil?</summary><p>Reze, e procure ajuda também. O CVV atende de graça, a qualquer hora, pelo telefone 188. Em caso de violência, ligue 180. Conversar com um padre e com um profissional de saúde faz bem.</p></details>
       <details><summary>Vocês são da Igreja?</summary><p>Somos uma equipe que prepara material devocional católico. Não somos uma paróquia, e nada aqui substitui a sua comunidade.</p></details>
     </div>
+  </div>
   </div>
 </section>
 </main>
@@ -178,6 +190,8 @@
   if (!Array.isArray(Q.nomes)) Q.nomes = [];
   if (Q.santo && !(acha(SANTOS, Q.santo) && acha(INTENCOES, Q.intencao) && acha(ANOS, Q.ano) && acha(HORAS, Q.hora) && Q.nome)) Q = { ...VAZIO };
   const guarda = () => ls(CHAVE, JSON.stringify(Q));
+  const PAGO = (new URLSearchParams(location.search).get("t") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);  // já assinou e ainda não fez o sorteio
+  const respostas = () => ({ intencao: Q.intencao, ano: Q.ano, nome: Q.nome, nomes: Q.nomes, hora: Q.hora, santo: Q.santo });
 
   // ---------- telas, com o botão "voltar" do celular funcionando ----------
   function mostra(tela, foco) {
@@ -202,8 +216,9 @@
     $("acao-inicio").innerHTML = '<button class="btn" id="comecar">' + (s ? "Voltar para " + esc(curto(s)) : Q.etapa ? "Continuar o meu sorteio" : "Fazer o meu sorteio") + "</button>";
     $("comecar").onclick = () => { if (s) return ir("revelacao"); ANO.track("QuizInicio"); ir("quiz", Q.etapa); };
     $("refazer").hidden = !s;
+    if (PAGO) { document.querySelector(".chamada").textContent = "A sua assinatura está confirmada. Falta só o sorteio: responda cinco perguntas e tire o seu papel do cestinho."; document.querySelector(".abertura .nota").textContent = "Leva 1 minuto"; }
   }
-  $("refazer").onclick = () => { Q = { ...VAZIO }; guarda(); ir("inicio"); };
+  $("refazer").onclick = () => { ls("ano_ref", null); Q = { ...VAZIO }; guarda(); ir("inicio"); };
 
   // ---------- quiz ----------
   const opcoes = (v, atual, extra) => '<div class="opcoes">' + v.map(o => '<button type="button" class="opcao" data-v="' + o.id + '" aria-pressed="' + (o.id === atual) + '">' + (o.sim ? SIMB.s(o.sim, 30) : "") + "<span>" + esc(o.nome) + "</span>" + (extra ? "<small>" + esc(o[extra]) + "</small>" : "") + "</button>").join("") + "</div>";
@@ -278,10 +293,11 @@
     $("or-saude").hidden = it.id !== "saude";
     $("convite").href = "https://wa.me/?text=" + encodeURIComponent((s.g === "m" ? "O meu santo" : "A minha santa") + " de 2027 é " + s.nome + ". Tire o seu papel também, é de graça e leva 1 minuto: " + C.LINK);
 
+    if (PAGO) return entrega(s);
     $("of-titulo").textContent = "Continue o ano com " + S;
     $("ma-hora").textContent = hora;
     $("ma-frase").textContent = s.manha;
-    $("ma-oracao").textContent = "Senhor, começo este dia convosco. Ajudai-me a viver o que " + S + " ensina: " + minus(s.ano) + (nomes ? " Guardai " + nomes + ", onde quer que estejam hoje." : " Guardai quem eu amo, onde quer que esteja hoje.") + " " + S + ", rogai por nós. Amém.";
+    $("ma-oracao").textContent = "Senhor, este dia é Vosso. Ajudai-me a viver o que " + S + " ensina: " + minus(s.ano) + (nomes ? " Guardai " + nomes + ", onde quer que estejam hoje." : " Guardai quem eu amo, onde quer que esteja hoje.") + " " + S + ", rogai por nós. Amém.";
     $("ma-gesto").textContent = s.gesto;
 
     $("situacoes").innerHTML = AMOSTRAS.map((a, i) => '<button type="button" class="opcao" data-i="' + i + '">' + esc(a.t) + "</button>").join("");
@@ -294,12 +310,26 @@
     $("fases").innerHTML = FASES.filter(f => f[1] >= hoje).map(f => "<li><h3>" + f[2] + "</h3><p>" + f[3] + "</p>" + (festa >= f[0] && festa <= f[1] && festa >= hoje ? '<p class="dia">' + data(s.festa[0], s.festa[1]) + ": dia de " + esc(S) + "</p>" : "") + "</li>").join("");
 
     $("pl-titulo").textContent = "Reze o ano inteiro com " + S;
-    $("pl-itens").innerHTML = ["A oração da manhã, todo dia às " + hora, "A oração do dia, feita na hora com o que você escrever", "Os nomes " + (nomes ? "de " + esc(nomes) : "de quem você ama") + " nas orações, e você pode acrescentar outros", "A sua página, com as orações guardadas para rezar de novo"].map(x => "<li>" + x + "</li>").join("");
+    $("pl-itens").innerHTML = ["Uma oração pronta todo dia, às " + hora, "Uma oração feita na hora com o que você escrever, uma por dia", "Os nomes " + (nomes ? "de " + esc(nomes) : "de quem você ama") + " nas orações, e você pode acrescentar outros", "A sua página, com as orações guardadas para rezar de novo"].map(x => "<li>" + x + "</li>").join("");
     desenhaPlanos(S);
     if (!C.VENDA_ABERTA) $("bloco-plano").innerHTML = "<p>As assinaturas estão pausadas no momento. O sorteio continua aberto.</p>";
     $("refazer").hidden = false;
     ANO.track("Revelou", "ViewContent", { content_name: "Meu Santo do Ano" });
     if (window.IntersectionObserver) { const io = new IntersectionObserver(en => { if (en[0].isIntersecting) { ANO.track("Oferta"); io.disconnect(); } }, { threshold: .3 }); io.observe($("bloco-plano")); }
+  }
+
+  // quem já pagou: manda as respostas e abre a página da assinante no lugar da oferta
+  async function entrega() {
+    const b = $("abrir-area"); $("oferta").hidden = true; $("entregue").hidden = false; $("refazer").hidden = true;
+    b.textContent = "Preparando a sua página…"; b.removeAttribute("href"); $("en-erro").textContent = "";
+    try {
+      const j = await ANO.pede("/api/ano/dados", { t: PAGO, quiz: respostas() }, 15000);
+      if (!j.area) throw 0;
+      b.href = j.area; b.textContent = "Abrir a minha página"; b.onclick = null;
+    } catch (e) {
+      $("en-erro").textContent = "Não conseguimos salvar agora. Toque no botão para tentar de novo. Se continuar, escreva para " + C.CONTATO + ".";
+      b.textContent = "Tentar de novo"; b.onclick = entrega;
+    }
   }
 
   let plano = C.PLANO_PADRAO === "anual" ? "anual" : "mensal";
@@ -319,11 +349,12 @@
     if (!base) { $("erro-compra").textContent = "Página em teste: aqui abre o pagamento da Kiwify, quando o link do checkout for colocado no config.js."; return; }
     b.disabled = true; b.textContent = "Abrindo o pagamento…"; $("erro-compra").textContent = "";
     ANO.track("Checkout", "InitiateCheckout", { value: valor, currency: "BRL", content_name: "Meu Santo do Ano" });
-    const u = new URL(base), ref = ANO.id(16);
+    const u = new URL(base), antes = ls("ano_ref"), ref = antes && antes !== ls("ano_pago") ? antes : ANO.id(16);
+    ls("ano_ref", ref);  // a página de obrigado usa este código; ele só muda depois de pagar ou em um sorteio novo
     Object.keys(ANO.ORIGEM).forEach(k => { if (k.startsWith("utm_") || k === "src") u.searchParams.set(k, ANO.ORIGEM[k]); });
     u.searchParams.set("s1", Q.santo); u.searchParams.set("s2", ref); u.searchParams.set("sck", "ano-" + ref);
     if (C.SERVIDOR_PRONTO) {  // guarda as respostas antes de pagar; se o servidor falhar, a venda segue e a página pede os dados depois
-      try { await ANO.pede("/api/ano/pedido", { ref, plano: escolhido, quiz: { intencao: Q.intencao, ano: Q.ano, nome: Q.nome, nomes: Q.nomes, hora: Q.hora, santo: Q.santo }, origem: ANO.ORIGEM }); } catch (e) {}
+      try { await ANO.pede("/api/ano/pedido", { ref, plano: escolhido, quiz: respostas(), origem: ANO.ORIGEM }); } catch (e) {}
     }
     location.href = u.href;
     setTimeout(() => { b.disabled = false; b.textContent = texto; }, 4000);
