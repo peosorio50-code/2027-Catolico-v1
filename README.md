@@ -4,6 +4,8 @@ Quiz grátis em que a pessoa responde cinco perguntas, tira um papel de um cesti
 
 **Para pôr no ar:** [docs/COMO-SUBIR.md](docs/COMO-SUBIR.md). O zip sai com `bash ferramentas/montar_zip.sh`.
 
+**Para divulgar:** [docs/TEXTOS-KIWIFY-E-ANUNCIOS.md](docs/TEXTOS-KIWIFY-E-ANUNCIOS.md), com as peças em `kit/`.
+
 | Arquivo | O que é |
 |---|---|
 | `site/config.js` | **O único que você edita:** links do checkout, preços, pixel e domínio |
@@ -15,6 +17,8 @@ Quiz grátis em que a pessoa responde cinco perguntas, tira um papel de um cesti
 | `servidor/santo_ano.py` | Assinatura, envios diários, IA, página da assinante e comandos |
 | `servidor/santo_ano_conteudo.py` | Fatos de cada santo, orações por tempo da Igreja e calendário |
 | `servidor/instalar_santo_ano.py` | Encaixa o módulo no `servidor.py` da VPS, sem trocar o arquivo |
+| `servidor/santo_ano_convite.py` | Convite por e-mail para quem já é cliente. Só envia quando alguém roda o comando |
+| `criativos/` | A fonte das imagens e dos vídeos. Para refazer: `node criativos/render.js` (ou `estaticos`, ou `videos`, com o nome da peça) |
 
 ## Como funciona
 - **Antes de pagar:** o quiz roda no navegador. Só no clique de assinar as respostas vão para o servidor, com um código que segue no checkout (`s2`, e `sck` no formato `ano-<código>`).

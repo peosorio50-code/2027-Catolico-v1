@@ -1,0 +1,154 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Criativos parados</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"><script src="../site/santos.js"></script><script src="../site/simbolos.js"></script><script src="festas.js"></script>
+<style>
+#e2-cestinho .cena { position: absolute; left: 0; right: 0; top: 430px; height: 772px; }
+.folha { position: absolute; background: #fffdf6; box-shadow: 0 30px 60px rgba(23,41,90,.22); border-radius: 6px; font-family: 'Caveat', cursive; color: #24315e; }
+.folha .li { display: flex; align-items: center; gap: 28px; height: 104px; border-bottom: 2px solid #d7e0f3; font-size: 66px; font-weight: 500; }
+.folha .q { width: 46px; height: 46px; border: 4px solid #24315e; border-radius: 8px; flex: none; position: relative; }
+.folha .ok .q::after { content: ""; position: absolute; left: 8px; top: -18px; width: 24px; height: 46px; border: solid #a3701a; border-width: 0 8px 8px 0; transform: rotate(38deg); }
+.folha .ok { font-weight: 600; color: #7a5210; }
+.zaps { position: absolute; left: 44px; right: 44px; top: 184px; bottom: 262px; display: flex; flex-direction: column; justify-content: space-between; }
+.zap { max-width: 800px; padding: 24px 30px 20px; border-radius: 22px; font-size: 38px; line-height: 1.32; color: #1f2430; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.08); }
+.zap.eu { background: #DDF6C9; align-self: flex-end; border-top-right-radius: 4px; } .zap.ela { align-self: flex-start; border-top-left-radius: 4px; }
+.zap b { display: block; font-size: 30px; font-weight: 600; margin-bottom: 4px; } .zap small { display: block; text-align: right; color: #6d7480; font-size: 24px; margin-top: 4px; }
+.lista { list-style: none; } .lista li { display: flex; gap: 26px; align-items: flex-start; font-size: 35px; line-height: 1.32; color: var(--texto); padding: 26px 0; border-top: 2px solid #e4d8c4; } .lista li:first-child { border-top: 0; }
+.lista svg { flex: none; color: #8a6420; margin-top: 2px; }
+.nome { background: #f4e3bb; border-radius: 10px; padding: 0 12px; margin: 0 -4px; -webkit-box-decoration-break: clone; }
+</style></head><body>
+
+<!-- A · curiosidade -->
+<div class="peca f45 escuro" id="e1-qual-destes">
+  <div class="centro marca" style="top:64px">Meu Santo Protetor</div>
+  <h2 class="centro" style="top:132px;font-size:92px;padding:0 90px">Qual destes santos vai caminhar com você em 2027?</h2>
+  <div id="tres"></div>
+  <p class="centro txt" style="top:972px;padding:0 110px">Não dá para escolher: é sorteio. Responda cinco perguntas e tire o seu papel.</p>
+  <div class="centro" style="top:1124px"><span class="cta">Fazer o meu sorteio</span></div>
+  <p class="pe">Grátis, em 1 minuto. São 24 santos no cestinho.</p>
+</div>
+
+<div class="peca f45" id="e2-cestinho" style="background:linear-gradient(#0d1a40 1100px,#F8F3EE 1100px);color:#FBF3E2">
+  <div class="cena" data-cena></div><div style="position:absolute;left:0;right:0;top:1192px;bottom:0;background:#F8F3EE"></div>
+  <div class="centro marca" style="top:64px">Meu Santo Protetor</div>
+  <h2 class="centro" style="top:128px;font-size:100px;padding:0 90px">Tire um papel. Conheça o seu santo de 2027.</h2>
+  <div class="centro" style="bottom:84px"><span class="cta azul">Tirar o meu papel</span></div>
+  <p class="pe" style="bottom:28px;color:#4d466b">Grátis, em 1 minuto</p>
+</div>
+
+<div class="peca f45 claro" id="e3-costume">
+  <div class="centro marca" style="top:64px">Meu Santo Protetor</div>
+  <div class="centro" style="top:150px;color:#a3701a" data-s="raios,150,4"></div>
+  <h2 class="centro" style="top:336px;font-size:84px;padding:0 84px;font-weight:600">No dia 1º de janeiro, as irmãs de Santa Faustina tiravam por sorteio um padroeiro para o ano inteiro.</h2>
+  <p class="centro" style="top:832px;font-size:30px;color:#6b6385">O costume está no Diário de Santa Faustina, número 360.</p>
+  <p class="centro txt" style="top:944px;padding:0 120px;font-size:42px">Você pode começar 2027 do mesmo jeito.</p>
+  <div class="centro" style="top:1064px"><span class="cta azul">Fazer o meu sorteio</span></div>
+  <p class="pe" style="bottom:88px">Grátis, em 1 minuto</p>
+</div>
+
+<div class="peca f45" id="e4-lista" style="background:#e9dfcf;color:var(--azul)">
+  <div class="folha" style="left:92px;top:84px;width:896px;padding:52px 64px 44px;transform:rotate(-1.6deg)">
+    <div style="font-size:96px;font-weight:600;line-height:1;margin-bottom:26px">Planos para 2027</div>
+    <div class="li"><span class="q"></span>voltar a caminhar</div>
+    <div class="li"><span class="q"></span>guardar um dinheirinho</div>
+    <div class="li"><span class="q"></span>almoço de domingo com todos</div>
+    <div class="li ok"><span class="q"></span>rezar todo dia</div>
+  </div>
+  <h2 class="centro" style="top:786px;font-size:92px;padding:0 90px">Este dá para começar hoje.</h2>
+  <p class="centro txt" style="top:996px;padding:0 120px">Sorteie um santo para caminhar com você e já reze a primeira oração.</p>
+  <div class="centro" style="top:1136px"><span class="cta azul">Fazer o meu sorteio</span></div>
+  <p class="pe" style="color:#5c5474">Grátis, em 1 minuto. Meu Santo Protetor.</p>
+</div>
+
+<div class="peca f45" id="e5-conversa" style="background:#EAE3DA">
+  <div style="position:absolute;left:0;right:0;top:0;height:148px;background:#17295A;color:#fff;display:flex;align-items:center;gap:26px;padding:0 44px">
+    <span style="width:88px;height:88px;border-radius:50%;background:#E9CF93;color:#17295A;display:grid;place-items:center" data-s="casa,58,6"></span>
+    <div><div style="font-size:42px;font-weight:600">Família</div><div style="font-size:28px;opacity:.85">Mãe, Cláudia, tia Lúcia</div></div></div>
+  <div class="zaps">
+  <div class="zap eu">Tirei Santa Rita no sorteio do santo de 2027!<small>08:12</small></div>
+  <div class="zap ela"><b style="color:#9a3b1f">Cláudia</b>Que sorteio é esse, mãe?<small>08:15</small></div>
+  <div class="zap eu">Você responde umas perguntas e tira um papel. Sai um santo para rezar com ele o ano inteiro. É de graça.<small>08:16</small></div>
+  <div class="zap ela"><b style="color:#5b3a8c">Tia Lúcia</b>Eu tirei São José. Já mandei para as amigas do terço.<small>08:31</small></div></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:232px;background:#0B1636;color:#FBF3E2;text-align:center;padding-top:38px">
+    <h2 style="font-size:62px">E você, qual santo vai tirar?</h2><p style="font-size:30px;margin-top:16px;color:#e4e0f0">Sorteio grátis, em 1 minuto. Cena ilustrativa.</p></div>
+</div>
+
+<!-- B · produto -->
+<div class="peca f45 escuro" id="e6-celular">
+  <div class="centro marca" style="top:64px">Meu Santo Protetor</div>
+  <h2 class="centro" style="top:128px;font-size:84px;padding:0 80px">Uma oração por dia, com o santo que você tirou no sorteio.</h2>
+  <div class="fone" style="left:270px;top:436px;width:540px;height:1100px"><div><img src="tela.png" alt=""></div></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(rgba(11,22,54,0),#0B1636 34%)"></div>
+  <div class="centro" style="bottom:104px"><span class="cta">Começar pelo sorteio grátis</span></div>
+  <p class="pe">Assinatura de R$ 19,90 por mês. Nomes de exemplo.</p>
+</div>
+
+<div class="peca f45 claro" id="e7-nomes">
+  <div class="centro marca" style="top:64px">Meu Santo Protetor</div>
+  <h2 class="centro" style="top:130px;font-size:88px;padding:0 90px">A oração do dia com o nome de quem você ama.</h2>
+  <div style="position:absolute;left:84px;right:84px;top:396px;background:#fff;border-radius:28px;padding:52px 60px 48px;box-shadow:0 24px 60px rgba(23,41,90,.14)">
+    <p style="font-family:'Cormorant Garamond';font-weight:500;font-size:52px;line-height:1.32;color:#2a2338">Que eu aprenda com Santa Rita a perdoar e a não desistir nas horas difíceis. Dai a <span class="nome">Maria</span>, <span class="nome">João</span> e <span class="nome">Antônio</span> saúde, paz e a certeza do Vosso amor. Santa Rita de Cássia, rogai por nós. Amém.</p></div>
+  <p class="centro txt" style="top:968px;padding:0 100px">Você escreve os nomes uma vez. Eles entram na oração todos os dias.</p>
+  <div class="centro" style="top:1118px"><span class="cta azul">Começar pelo sorteio grátis</span></div>
+  <p class="pe">Assinatura de R$ 19,90 por mês. Nomes de exemplo.</p>
+</div>
+
+<div class="peca f45 claro" id="e8-o-que-vem">
+  <div class="centro marca" style="top:64px">Meu Santo Protetor</div>
+  <div style="position:absolute;left:84px;top:142px;width:210px" data-estampa="rosa"></div>
+  <h2 style="position:absolute;left:336px;right:60px;top:158px;font-size:84px">2027 inteiro rezando com o seu santo</h2>
+  <ul class="lista" style="position:absolute;left:84px;right:84px;top:424px">
+    <li><span data-s="sol,46,6"></span>Uma oração nova por dia, no horário escolhido</li>
+    <li><span data-s="coracao,46,6"></span>Os nomes de quem você ama dentro da oração</li>
+    <li><span data-s="maos,46,6"></span>Um pedido por dia, com a oração escrita na hora</li>
+    <li><span data-s="livro,46,6"></span>As festas e os tempos da Igreja, o ano inteiro</li></ul>
+  <div class="centro" style="top:900px"><span style="font-family:'Cormorant Garamond';font-weight:700;font-size:112px;line-height:1;font-variant-numeric:lining-nums">R$ 19,90</span><span style="font-size:38px;color:#2a2338"> por mês</span>
+    <p style="font-size:32px;color:#2a2338;margin-top:8px">ou R$ 147 por ano. Cancele quando quiser.</p></div>
+  <div class="centro" style="top:1130px"><span class="cta azul">Começar pelo sorteio grátis</span></div>
+  <p class="pe" style="bottom:26px">Santa Rita de Cássia é um exemplo: o seu santo sai no sorteio.</p>
+</div>
+
+<div class="peca f45 escuro" id="e9-365-dias">
+  <div class="centro marca" style="top:64px">Meu Santo Protetor</div>
+  <h2 class="centro" style="top:130px;font-size:100px;padding:0 90px">365 dias. Uma oração para cada um.</h2>
+  <div id="pontos" style="position:absolute;left:96px;top:414px;width:888px"></div>
+  <p class="centro txt" style="top:980px;padding:0 120px">Os pontos dourados são festas da Igreja. Nesses dias, a oração muda com a festa.</p>
+  <div class="centro" style="top:1140px"><span class="cta">Começar pelo sorteio grátis</span></div>
+  <p class="pe">Assinatura de R$ 19,90 por mês</p>
+</div>
+
+<!-- Kiwify e compartilhamento -->
+<div class="peca f11 escuro" id="k-produto">
+  <div class="centro marca" style="top:70px">Meu Santo Protetor</div>
+  <div class="centro" style="top:150px"><div style="width:420px;margin:0 auto" data-estampa="lirio"></div></div>
+  <h2 class="centro" style="top:612px;font-size:116px">Meu Santo do Ano</h2>
+  <p class="centro txt" style="top:776px;padding:0 150px">Uma oração por dia com o santo que você tirou no sorteio.</p>
+</div>
+<div class="peca b1 escuro" id="k-banner-computador">
+  <div style="position:absolute;left:84px;top:62px;width:280px" data-estampa="lirio"></div>
+  <h2 style="position:absolute;left:430px;right:40px;top:78px;font-size:92px;white-space:nowrap">Meu Santo do Ano</h2>
+  <p class="txt" style="position:absolute;left:432px;right:90px;top:206px;font-size:34px">Uma oração por dia, com o santo que você tirou no sorteio e os nomes de quem você ama.</p>
+</div>
+<div class="peca b2 escuro" id="k-banner-celular">
+  <div style="position:absolute;left:64px;top:124px;width:290px" data-estampa="lirio"></div>
+  <h2 style="position:absolute;left:402px;right:40px;top:98px;font-size:112px">Meu Santo do Ano</h2>
+  <p class="txt" style="position:absolute;left:404px;right:50px;top:362px;font-size:38px">Uma oração por dia, o ano inteiro.</p>
+</div>
+<div class="peca og" id="s-compartilhar" style="background:#0d1a40;color:#FBF3E2">
+  <div class="cena" data-cena style="position:absolute;left:520px;right:0;top:0;bottom:0"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#0B1636 43.5%,rgba(11,22,54,0) 54%)"></div>
+  <h2 style="position:absolute;left:60px;top:122px;width:480px;font-size:74px">Qual santo vai caminhar com você em 2027?</h2>
+  <p style="position:absolute;left:62px;top:462px;font-size:32px;color:#E9CF93">Sorteio grátis, em 1 minuto</p>
+</div>
+
+<script>
+document.querySelectorAll("[data-cena]").forEach(e => e.innerHTML = SIMB.cena().replace('viewBox="0 0 1400 440"', e.id || e.closest("#e2-cestinho") ? 'viewBox="350 -60 700 500"' : 'viewBox="0 0 1400 440"'));
+document.querySelectorAll("[data-estampa]").forEach(e => e.innerHTML = SIMB.estampa(e.dataset.estampa));
+document.querySelectorAll("[data-s]").forEach(e => { const [n, t, w] = e.dataset.s.split(","); e.innerHTML = SIMB.s(n, +t, +w); });
+const acha = id => SANTOS.find(s => s.id === id);
+document.getElementById("tres").innerHTML = [["rita", 62, -3], ["jose", 390, 1.5], ["antonio", 718, 4]].map(([id, x, r]) => { const s = acha(id);
+  return `<div class="bilhete" style="left:${x}px;top:${id === "jose" ? 470 : 492}px;width:300px;height:420px;padding-top:40px;transform:rotate(${r}deg)"><span style="color:#8a6420">${SIMB.s(s.sim, 132, 4)}</span><div class="santo" style="font-size:54px;margin-top:44px;padding:0 20px">${s.nome}</div></div>`; }).join("");
+// 365 pontos de 2027; dourados: solenidades e festas que o servidor trata em particular (lista gerada pelo próprio calendário do produto)
+const F = new Set(window.FESTAS_2027 || []); let h = "";
+for (let i = 0; i < 365; i++) h += `<i style="width:20px;height:20px;border-radius:50%;background:${F.has(i + 1) ? "#E9CF93" : "rgba(170,185,235,.34)"}"></i>`;
+document.getElementById("pontos").innerHTML = `<div style="display:grid;grid-template-columns:repeat(25,20px);justify-content:space-between;row-gap:16.6px">${h}</div>`;
+</script></body></html>

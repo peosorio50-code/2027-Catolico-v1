@@ -35,7 +35,7 @@ TRACOS = {
   "Santa Rita nasceu em Roccaporena, um povoado perto de Cássia, na Itália.",
   "Santa Rita perdeu o marido, assassinado, e rezou para que ninguém da família respondesse com vingança.",
   "Santa Rita perdeu também os dois filhos. E continuou a confiar em Deus.",
-  "Santa Rita entrou no mosteiro já viúva, e ali viveu cerca de quarenta anos.",
+  "Santa Rita entrou no mosteiro já viúva, e ali viveu até o fim da vida.",
   "Santa Rita levou na testa uma ferida que a tradição liga aos espinhos da coroa de Jesus.",
   "Conta a tradição que Santa Rita, doente, pediu em pleno inverno uma rosa do seu antigo jardim. E a rosa estava lá.",
   "Santa Rita foi canonizada em 1900, mas o povo já rezava com ela havia séculos."],
@@ -148,7 +148,7 @@ TRACOS = {
   "No monte Alverne, em 1224, São Francisco recebeu no corpo as chagas de Jesus."],
  "clara": [
   "Santa Clara deixou a casa da família em um Domingo de Ramos, ainda muito jovem.",
-  "Poucos dias depois de Santa Clara, a irmã dela, Inês, seguiu o mesmo caminho.",
+  "Dezesseis dias depois de Santa Clara, a irmã dela, Inês, seguiu o mesmo caminho.",
   "Mais tarde, a própria mãe de Santa Clara entrou para o mosteiro da filha.",
   "Santa Clara escreveu a regra da sua comunidade e a viu aprovada pouco antes de morrer.",
   "Santa Clara passou muitos anos doente. Da cama, continuou a cuidar das irmãs.",
@@ -184,7 +184,7 @@ TRACOS = {
   "São Francisco confiou a Santo Antônio a tarefa de ensinar teologia aos frades.",
   "Santo Antônio foi canonizado menos de um ano depois de morrer.",
   "Santo Antônio costuma ser representado com o Menino Jesus no colo e um livro na mão.",
-  "Santo Antônio defendia quem estava afundado em dívidas.",
+  "Em 1231, a pedido de Santo Antônio, a cidade de Pádua deixou de prender quem não conseguia pagar as dívidas.",
   "O pão de Santo Antônio lembra um costume bonito: repartir comida com quem precisa."],
  "carlo": [
   "São Carlo Acutis fez a primeira comunhão aos sete anos, e desde então não quis mais ficar longe da Eucaristia.",

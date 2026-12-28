@@ -3,9 +3,10 @@
 O site fica no Cloudflare Pages, em `ano.meusantoprotetor.online`. As rotas ficam no servidor do Meu Santo (`/opt/mapadaalma`). Não precisa de porta, túnel nem domínio novo.
 
 **Tudo vem no zip `meu-santo-do-ano.zip`:**
-- `servidor/`: quatro arquivos que vão para `/opt/mapadaalma`. **O `servidor.py` não vem no zip**: o `instalar_santo_ano.py` encaixa o produto no que já está rodando.
+- `servidor/`: cinco arquivos que vão para `/opt/mapadaalma`. **O `servidor.py` não vem no zip**: o `instalar_santo_ano.py` encaixa o produto no que já está rodando.
 - `site/`: a pasta que vai para o Cloudflare Pages.
-- `docs/`: este passo a passo.
+- `kit/`: imagens da Kiwify, criativos e vídeos dos anúncios.
+- `docs/`: este passo a passo e os textos prontos (`TEXTOS-KIWIFY-E-ANUNCIOS.md`).
 
 **Terminais:** **Mac** é o seu computador. **VPS** é o servidor de sempre. Onde aparecer `ENDERECO_DA_VPS`, use o mesmo endereço dos outros produtos.
 
@@ -20,6 +21,9 @@ O site fica no Cloudflare Pages, em `ano.meusantoprotetor.online`. As rotas fica
    - anual: R$ 147,00.
 
    **O nome não pode ter "2027"**, porque o servidor usa esse trecho para outro produto. Se a Kiwify não der um link de checkout para cada plano, crie dois produtos: `Meu Santo do Ano (mensal)` e `Meu Santo do Ano (anual)`. O servidor reconhece os dois.
+   A descrição, a imagem do produto, as cores e os banners do checkout estão no `TEXTOS-KIWIFY-E-ANUNCIOS.md`.
+
+   **Ligue também o pixel do Meta no produto, o mesmo dos outros.** Quem avisa a compra ao Meta é a Kiwify, não o site: sem isso, o anúncio não aprende quem compra.
 2. **Página de obrigado:** `https://ano.meusantoprotetor.online/obrigado.html`
 3. **Webhook:** edite o webhook que já existe para o Meu Santo e marque também este produto. Confira se estão marcados, além dos de sempre: **assinatura renovada, assinatura atrasada, assinatura cancelada, reembolso e chargeback**. Assim o token não muda, e o `.env` também não.
 4. **Copie os dois links de checkout** (mensal e anual). Eles vão no `config.js`, na parte 3.
@@ -96,6 +100,22 @@ O site fica no Cloudflare Pages, em `ano.meusantoprotetor.online`. As rotas fica
 19. **No dia seguinte**, confira se a oração chegou no horário escolhido.
 20. **Cancele a assinatura.** Tem que chegar o e-mail "A sua assinatura foi cancelada", e a página continua aberta. Depois **peça o reembolso**: a página tem que fechar.
 
+## Parte 5: divulgar
+
+21. **Primeiro, quem já é cliente.** Na VPS, veja quantas pessoas recebem e mande os dois e-mails só para você:
+    ```bash
+    cd /opt/mapadaalma && ./venv/bin/python santo_ano_convite.py contar && ./venv/bin/python santo_ano_convite.py teste SEU_EMAIL
+    ```
+    Se estiver tudo certo, mande o primeiro e-mail para as 300 pessoas mais recentes. Ele pede para digitar `ENVIAR` antes de sair:
+    ```bash
+    cd /opt/mapadaalma && ./venv/bin/python santo_ano_convite.py enviar 1 300
+    ```
+    Repita uma vez por dia até acabar. Quatro dias depois, faça o mesmo com o segundo e-mail (`enviar 2 300`).
+    - Só recebe quem comprou um produto católico e recebeu. Fica de fora quem pediu para sair, teve reembolso, já assinou ou recebeu outra oferta nos últimos 2 dias.
+    - O comando não envia se o `config.js` que está no ar estiver incompleto, se o remetente for de outra marca ou se for tarde da noite.
+    - Quem comprou só a oração do casamento ou a novena pelos filhos fica em outra tabela e não entra.
+22. **Depois, os anúncios.** Legendas, títulos, links e a lista de peças estão no `TEXTOS-KIWIFY-E-ANUNCIOS.md`.
+
 ## No dia a dia
 
 Todos na VPS, dentro de `/opt/mapadaalma`:
@@ -108,7 +128,7 @@ Todos na VPS, dentro de `/opt/mapadaalma`:
 | `./venv/bin/python santo_ano.py textos` | as orações de hoje e de amanhã |
 | `./venv/bin/python santo_ano.py refazer SANTO 2027-01-15` | escreve de novo a oração de um dia |
 
-**E-mails por mês:** cada assinante recebe uns 30. No plano grátis do Resend cabem 100 e-mails por dia, somando todos os produtos. Passe para o plano pago antes de chegar perto disso.
+**E-mails por mês:** cada assinante recebe uns 30. Some com os dos outros produtos e com os convites, e confira se cabe no plano do Resend. O grátis só permite 100 por dia; o Pro, 50 mil por mês.
 
 ## Para desfazer
 

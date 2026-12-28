@@ -1,0 +1,28 @@
+:root { --azul: #17295A; --escuro: #0B1636; --ouro: #C9A052; --ouro2: #E9CF93; --creme: #F8F3EE; --texto: #2a2338; --suave: #6b6385; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #555; font-family: 'Outfit', sans-serif; -webkit-font-smoothing: antialiased; }
+.peca { position: relative; overflow: hidden; margin: 0 0 40px; }
+.f45 { width: 1080px; height: 1350px; } .f11 { width: 1000px; height: 1000px; } .b1 { width: 1200px; height: 400px; } .b2 { width: 1080px; height: 540px; }
+.og { width: 1200px; height: 630px; } .f916 { width: 1080px; height: 1920px; }
+.escuro { background: radial-gradient(120% 80% at 50% 25%, #1f3576 0%, var(--escuro) 68%); color: #FBF3E2; }
+.claro { background: var(--creme); color: var(--azul); }
+.centro { position: absolute; left: 0; right: 0; text-align: center; }
+.marca { font-family: 'Cinzel', serif; letter-spacing: .16em; font-size: 26px; color: var(--ouro2); text-align: center; }
+.claro .marca { color: #8a6420; }
+h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.06; letter-spacing: -.005em; text-wrap: balance; font-variant-numeric: lining-nums; }
+.txt { font-size: 38px; line-height: 1.4; text-wrap: balance; }
+.escuro .txt { color: #e4e0f0; } .claro .txt { color: var(--texto); }
+.cta { display: inline-block; background: var(--ouro2); color: #1d1406; font-weight: 600; font-size: 40px; padding: 26px 56px; border-radius: 18px; }
+.cta.azul { background: var(--azul); color: #fff; }
+.pe { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; font-size: 23px; color: rgba(255,255,255,.72); }
+.claro .pe { color: #6b6385; }
+.cena svg { display: block; width: 100%; height: 100%; }
+/* papel do sorteio, aberto, com o santinho dentro */
+.bilhete { position: absolute; background: #fffaf0; color: var(--azul); text-align: center; border-radius: 6px; box-shadow: 0 24px 50px rgba(3,8,28,.45); }
+.bilhete::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(160,128,70,.22); }
+.bilhete .santo { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.04; }
+.bilhete svg { display: block; margin: 0 auto; }
+/* celular com a página de verdade */
+.fone { position: absolute; background: #10131f; border-radius: 64px; padding: 16px; box-shadow: 0 40px 80px rgba(3,8,28,.42); }
+.fone > div { border-radius: 50px; overflow: hidden; position: relative; height: 100%; background: var(--creme); }
+.fone img { width: 100%; display: block; position: absolute; left: 0; top: 0; }

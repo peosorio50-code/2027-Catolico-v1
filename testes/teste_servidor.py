@@ -325,6 +325,68 @@ def g_ia(tmp):
         confere("aviso: " + tx, M.apoio_para(tx) == esp, M.apoio_para(tx))
 
 
+def g_convite(tmp):
+    a = carregar(tmp); r = Relogio(a.M, "2026-12-29T10:00:00"); M, S = a.M, a.S
+    import santo_ano_convite as V
+    def compra(email, sku="santo", status="enviado", nome="Helena Souza", dados=None, quando="2026-12-01T10:00:00"):
+        cli = S.cliente(email, nome)
+        with S.db() as c:
+            if dados:
+                c.execute("UPDATE clientes SET dados=? WHERE email=?", (json.dumps(dados), email))
+            c.execute("INSERT INTO compras(email,sku,pedido,status,criado,atualizado) VALUES(?,?,?,?,?,?)", (email, sku, "P" + email, status, quando, quando))
+        return cli
+    com = compra("com@t.com", dados={"santo": {"nome": "HELENA", "dia": 13, "mes": 6}}, quando="2026-12-10T10:00:00")
+    compra("sem@t.com", "consagracao", nome="maria <b>"); compra("astro@t.com", "ano" if "ano" not in S.SKUS_SANTO else "mapa"); compra("reemb@t.com", status="reembolsado")
+    compra("naopago@t.com", status="aguardando_dados"); compra("oferta@t.com"); compra("assina@t.com"); compra("saiu@t.com"); nova(a, "assina@t.com")
+    a.cli.get("/sair?t=" + S.cliente("saiu@t.com")["token"])
+    with S.db() as c:
+        c.execute("INSERT INTO ofertas VALUES('oferta@t.com','biblioteca-auto',1,'2026-12-28T09:00:00')")
+    confere("quem recebe o convite 1, do mais recente ao mais antigo", V.quem_recebe(1) == ["com@t.com", "sem@t.com"], V.quem_recebe(1))
+    confere("o convite 2 espera o 1", V.quem_recebe(2) == [])
+    CFGJS = (RAIZ / "site" / "config.js").read_text(encoding="utf-8")
+    pronto = CFGJS.replace('CHECKOUT_MENSAL: ""', 'CHECKOUT_MENSAL: "https://pay.kiwify.com.br/a"').replace('CHECKOUT_ANUAL: ""', 'CHECKOUT_ANUAL: "https://pay.kiwify.com.br/b"').replace("SERVIDOR_PRONTO: false", "SERVIDOR_PRONTO: true")
+    no_ar = {"t": CFGJS}
+    V.httpx = types.SimpleNamespace(get=lambda u, **k: types.SimpleNamespace(text=no_ar["t"], raise_for_status=lambda: None))
+    v = V.ler_site(); confere("site incompleto é percebido", v["falta"] == ["CHECKOUT_MENSAL", "CHECKOUT_ANUAL", "SERVIDOR_PRONTO: true"], v)
+    def roda(*args, resposta=""):
+        import builtins, contextlib, io
+        saida, antes = io.StringIO(), builtins.input
+        builtins.input = lambda p="": (saida.write(p), resposta)[1]
+        try:
+            with contextlib.redirect_stdout(saida):
+                V.main(list(args))
+        except SystemExit as e:
+            saida.write(str(e))
+        finally:
+            builtins.input = antes
+        return saida.getvalue()
+    S.CFG["EMAIL_REMETENTE_SANTO"] = ""
+    confere("remetente da outra marca não envia", "outra marca" in roda("enviar", "1", "10", resposta="ENVIAR") or "mapadaalma" not in M._m()["remetente"])
+    S.CFG["EMAIL_REMETENTE_SANTO"] = "Meu Santo Protetor <contato@meusantoprotetor.online>"
+    confere("site incompleto não envia", "falta no config.js" in roda("enviar", "1", "10", resposta="ENVIAR") and not emails(a))
+    no_ar["t"] = pronto; v = V.ler_site(); confere("preços do site", v == {"mensal": 19.9, "anual": 147.0, "falta": []}, v)
+    confere("sem a palavra certa, não envia", "Cancelado" in roda("enviar", "1", "10", resposta="sim") and not emails(a))
+    r.vai("2026-12-29T22:00:00"); confere("de noite, não envia", "entre 8h e 21h" in roda("enviar", "1", "10", resposta="ENVIAR") and not emails(a)); r.vai("2026-12-29T10:00:00")
+    confere("comando errado só mostra a ajuda", "contar" in roda("enviar", "3", "10") and not emails(a))
+    confere("contar não envia", "2 pessoas" in roda("contar") and not emails(a))
+    confere("respeita o limite", "1 enviados" in roda("enviar", "1", "1", resposta="ENVIAR") and len(emails(a)) == 1)
+    e = emails(a, "com@t.com")[0]
+    confere("convite 1: nome, santo do nascimento e link", "Helena, qual santo" in e and "Santo Antônio" in e and "utm_campaign=convite-1" in e and "ano.meusantoprotetor.online" in e)
+    confere("convite 1: saída, opcional e marca certa", f"/sair?t={com['token']}" in e and "Assinar é opcional" in e and "mapa astral" not in e.lower() and "contato@meusantoprotetor.online" in e.split("-->")[0])
+    roda("enviar", "1", "10", resposta="ENVIAR"); e = emails(a, "sem@t.com")[0]
+    confere("sem data de nascimento e com nome estranho", "2027 está chegando" in e and "<b>," not in e and "Qual santo vai" in e)
+    confere("ninguém recebe o 1 duas vezes", "Ninguém" in roda("enviar", "1", "10", resposta="ENVIAR") and len(emails(a)) == 2)
+    confere("a oferta da Biblioteca respeita o convite", S.db().execute("SELECT COUNT(*) FROM ofertas WHERE campanha='santo-ano'").fetchone()[0] == 2)
+    r.vai("2027-01-01T10:00:00"); confere("depois de 3 dias, ainda não", V.quem_recebe(2) == [])
+    r.vai("2027-01-02T10:00:00"); nova(a, "sem@t.com"); confere("convite 2: 4 dias depois e só para quem não assinou", V.quem_recebe(2) == ["com@t.com"], V.quem_recebe(2)); limpa(a)
+    real = S.enviar_email; S.enviar_email = lambda *x, **k: (_ for _ in ()).throw(RuntimeError("Resend 429"))
+    V.time = types.SimpleNamespace(sleep=lambda s: None); n = V.enviar(2, 10, v); S.enviar_email = real
+    confere("se o envio falha, a pessoa continua na fila", n == 0 and V.quem_recebe(2) == ["com@t.com"])
+    roda("enviar", "2", "10", resposta="ENVIAR"); e = emails(a, "com@t.com")[0]
+    confere("convite 2: preço do site, IA, garantia e último e-mail", all(t in e for t in ("R$ 19,90", "R$ 147", "inteligência artificial", "Garantia de 7 dias", "último e-mail", "nomes de exemplo")))
+    limpa(a); roda("teste", "eu@t.com"); confere("teste manda os dois só para um e-mail e não conta como envio", len(emails(a, "eu@t.com")) == 2 and len(emails(a)) == 2 and S.db().execute("SELECT COUNT(*) FROM ofertas WHERE email='eu@t.com'").fetchone()[0] == 0)
+
+
 def g_conteudo(tmp):
     a = carregar(tmp); C = a.C; D = dt.date
     confere("24 santos iguais aos do site", subprocess.run(["node", str(RAIZ / "ferramentas" / "exportar_santos.js"), "--confere"]).returncode == 0 and len(C.SANTOS) == 24 and set(C.TRACOS) == set(C.SANTOS) and all(len(v) >= 6 for v in C.TRACOS.values()))
