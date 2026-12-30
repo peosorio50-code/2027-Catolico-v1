@@ -34,9 +34,13 @@ O site fica no Cloudflare Pages, em `ano.meusantoprotetor.online`. As rotas fica
    ```bash
    scp -o ServerAliveInterval=20 servidor/* root@ENDERECO_DA_VPS:/opt/mapadaalma/
    ```
-6. **VPS:** deixe os arquivos com o mesmo dono dos outros e instale:
+6. **VPS:** deixe os arquivos com o mesmo dono dos outros e confira se dá para instalar. Este comando não muda nada:
    ```bash
-   cd /opt/mapadaalma && chown --reference=servidor.py santo_ano* instalar_santo_ano.py && ./venv/bin/python instalar_santo_ano.py
+   cd /opt/mapadaalma && chown --reference=servidor.py santo_ano* instalar_santo_ano.py && ./venv/bin/python instalar_santo_ano.py --conferir
+   ```
+   Se aparecer `Pode instalar`, instale:
+   ```bash
+   cd /opt/mapadaalma && ./venv/bin/python instalar_santo_ano.py
    ```
    Tem que aparecer `Instalado: 4 encaixes no servidor.py`. O instalador guarda uma cópia do arquivo anterior. Se ele disser que **não encontrou** algum ponto, nada foi mudado: mande a mensagem para o Claude ajustar.
 7. **VPS:** reinicie e confira:

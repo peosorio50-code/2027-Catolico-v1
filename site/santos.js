@@ -36,7 +36,7 @@ window.SANTOS = [
     manha: "Santa Gianna foi santa entre consultas, fraldas e almoços.", gesto: "Ofereça a Deus a tarefa mais comum do seu dia." },
   { id: "bosco", nome: "São João Bosco", curto: "Dom Bosco", g: "m", festa: [31, 1], sim: "casa", intencoes: ["familia", "trabalho"],
     quem: "Pai e mestre da juventude",
-    hist: "Perdeu o pai com dois anos e trabalhou desde menino para estudar. Padre em Turim, na Itália, acolheu jovens pobres, deu a eles casa, estudo e ofício, e fundou os Salesianos.",
+    hist: "Perdeu o pai antes de completar dois anos e trabalhou desde menino para estudar. Padre em Turim, na Itália, acolheu jovens pobres, deu a eles casa, estudo e ofício, e fundou os Salesianos.",
     tema: "Educar com alegria", ano: "Corrigir com carinho e trabalhar com alegria.",
     pede: "Que eu aprenda com São João Bosco a trabalhar com alegria e a educar com carinho.",
     manha: "Dom Bosco começou com poucos meninos e quase nenhum recurso. Começou.", gesto: "Elogie de verdade alguém mais novo do que você." },

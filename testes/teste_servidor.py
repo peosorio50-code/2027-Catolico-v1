@@ -389,6 +389,7 @@ def g_convite(tmp):
 
 def g_conteudo(tmp):
     a = carregar(tmp); C = a.C; D = dt.date
+    confere("memória em domingo cede o lugar ao domingo; solenidade não", C.festa(dt.date(2027, 8, 22)) is None and C.festa(dt.date(2027, 12, 12)) is None and C.festa(dt.date(2028, 8, 22)) and C.festa(dt.date(2027, 8, 15))[0].startswith("Assun") and C.festa(dt.date(2029, 6, 24))[0].startswith("Nascimento de S"))
     confere("24 santos iguais aos do site", subprocess.run(["node", str(RAIZ / "ferramentas" / "exportar_santos.js"), "--confere"]).returncode == 0 and len(C.SANTOS) == 24 and set(C.TRACOS) == set(C.SANTOS) and all(len(v) >= 6 for v in C.TRACOS.values()))
     confere("Páscoa", [C.pascoa(y) for y in (2025, 2026, 2027, 2028, 2030)] == [D(2025, 4, 20), D(2026, 4, 5), D(2027, 3, 28), D(2028, 4, 16), D(2030, 4, 21)])
     for d, n in {D(2027, 1, 1): "Santa Maria, Mãe de Deus", D(2027, 1, 3): "Epifania", D(2027, 2, 10): "Quarta-feira de Cinzas", D(2027, 3, 19): "São José", D(2027, 3, 25): "Quinta-feira Santa", D(2027, 4, 5): "Anunciação", D(2027, 5, 9): "Dia das Mães", D(2027, 5, 16): "Pentecostes", D(2027, 5, 27): "Corpus Christi",
@@ -415,6 +416,11 @@ def g_instalador(tmp):
     confere("desfazer volta ao original", roda("--desfazer").returncode == 0 and alvo.read_bytes() == orig)
     alvo.write_bytes(orig.replace(b"nomes_produtos = _produtos_no_payload(p)", b"nomes_produtos = outra(p)")); antes = alvo.read_bytes(); q = roda(); confere("servidor diferente: não mexe e explica", q.returncode and "webhook" in q.stderr and alvo.read_bytes() == antes, q.stderr)
     alvo.write_bytes(orig); (tmp / "santo_ano_santos.json").rename(tmp / "x.json"); q = roda(); confere("faltando arquivo: não mexe", q.returncode and alvo.read_bytes() == orig); (tmp / "x.json").rename(tmp / "santo_ano_santos.json"); roda()
+    # o servidor.py da VPS pode ser mais novo que o da referência
+    alvo.write_bytes(orig); q = roda("--conferir"); confere("conferir diz que pode e não mexe", q.returncode == 0 and "Pode instalar" in q.stdout and alvo.read_bytes() == orig, q.stderr)
+    novo = orig.replace(b"def _moldura(", b"def _moldura_nova("); alvo.write_bytes(novo); q = roda(); confere("função que sumiu: não mexe e diz qual", q.returncode and "_moldura" in q.stderr and alvo.read_bytes() == novo, q.stderr)
+    novo = re.sub(rb"(?m)^    status = ", b"    situacao = ", orig); alvo.write_bytes(novo); q = roda(); confere("variável do webhook que sumiu: não mexe", novo != orig and q.returncode and "status no webhook" in q.stderr and alvo.read_bytes() == novo, q.stderr)
+    alvo.write_bytes(orig); roda()
     # sobe de verdade, com os trabalhadores ligados
     a = carregar(tmp)
     from fastapi.testclient import TestClient

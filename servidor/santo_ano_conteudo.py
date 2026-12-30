@@ -56,7 +56,7 @@ TRACOS = {
   "O nome de Sant’Ana está em igrejas de norte a sul do Brasil."],
  "gianna": [
   "Santa Gianna abriu um consultório em Mesero, perto de Milão, e ali atendia quem chegava.",
-  "Santa Gianna escolheu a pediatria. Passou a vida cuidando de crianças.",
+  "Santa Gianna escolheu a pediatria, e cuidava com atenção especial das mães, das crianças, dos idosos e dos pobres.",
   "Santa Gianna se casou em 1955 com Pietro, um engenheiro. Quis fazer da casa um lugar de Deus.",
   "Santa Gianna gostava de montanha, de esquiar e de música. A alegria também cabia na sua santidade.",
   "Na quarta gravidez, com um problema grave de saúde, Santa Gianna pediu que a vida da filha viesse primeiro.",
@@ -86,7 +86,7 @@ TRACOS = {
   "São Judas Tadeu costuma ser representado com uma chama sobre a cabeça, lembrança de Pentecostes.",
   "No Brasil, muita gente vai à igreja no dia 28 de cada mês para rezar com São Judas Tadeu."],
  "paulo": [
-  "Depois do encontro com Jesus, São Paulo ficou três dias sem enxergar, até que Ananias foi rezar com ele (At 9,9-18).",
+  "Depois do encontro com Jesus, São Paulo ficou três dias sem enxergar, até que Ananias foi até ele e lhe impôs as mãos (At 9,9-18).",
   "Preso em Filipos, São Paulo rezava e cantava com Silas no meio da noite (At 16,25).",
   "São Paulo passou por naufrágios, prisões e noites sem dormir (2Cor 11,23-27). E continuou.",
   "São Paulo escreveu que a graça de Deus basta, e que a força se mostra na fraqueza (2Cor 12,9).",
@@ -113,7 +113,7 @@ TRACOS = {
   "A tradição conta que Santa Luzia foi com a mãe doente rezar junto ao túmulo de Santa Águeda.",
   "A tradição conta que Santa Luzia repartiu com os pobres o que tinha.",
   "O dia de Santa Luzia cai no Advento, quando a Igreja espera a luz que é Jesus.",
-  "Santa Luzia costuma ser pintada com os olhos em uma bandeja, por causa do povo que pede com ela pela saúde da vista."],
+  "Santa Luzia costuma ser pintada com os olhos em uma bandeja. O povo pede a intercessão dela pela saúde da vista."],
  "galvao": [
   "Frei Galvão projetou o Mosteiro da Luz e trabalhou na obra com as próprias mãos.",
   "Frei Galvão foi pregador, confessor e porteiro do convento. Abrir a porta também era a sua missão.",
@@ -124,7 +124,7 @@ TRACOS = {
  "pio": [
   "O nome de batismo de Padre Pio era Francesco. Ele vinha de uma família de lavradores.",
   "Padre Pio viveu mais de cinquenta anos no mesmo convento, em San Giovanni Rotondo.",
-  "Padre Pio levou no corpo as chagas de Jesus. E pedia que ninguém reparasse nelas.",
+  "Padre Pio levou no corpo as chagas de Jesus, e cobria as mãos para não chamar a atenção.",
   "Padre Pio passava horas no confessionário. Queria que cada pessoa voltasse para casa em paz com Deus.",
   "Padre Pio incentivou grupos de oração que hoje existem em muitos países.",
   "Padre Pio resumia o caminho em um conselho: reze, espere e não se preocupe.",
@@ -392,6 +392,9 @@ def _domingo(d):
     return d + dt.timedelta(days=(6 - d.weekday()) % 7)
 
 
+# Festas que a Igreja celebra mesmo quando caem em domingo. As outras cedem o lugar ao domingo.
+_VALE_NO_DOMINGO = {(1, 1), (2, 2), (6, 24), (8, 6), (9, 14), (10, 12), (11, 2), (12, 8), (12, 24), (12, 25), (12, 31)}
+
 _cache = {}
 
 
@@ -435,7 +438,7 @@ def festa(d):
     if do_dia:
         return do_dia[0]
     for (mes, dia), f in _FIXAS.items():
-        if _transferida(d.year, mes, dia) == d:
+        if _transferida(d.year, mes, dia) == d and (d.weekday() != 6 or (mes, dia) in _VALE_NO_DOMINGO):
             return f
     return None
 
